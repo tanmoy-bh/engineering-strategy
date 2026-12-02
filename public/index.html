@@ -51,7 +51,7 @@ a{color:inherit}
 
 /* header */
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
-.hd{max-width:1180px;margin:0 auto;padding:14px max(3vw,16px) 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.hd{max-width:1440px;margin:0 auto;padding:14px max(3vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#ff6b5f,#d4211a);box-shadow:0 6px 18px -6px rgba(220,42,31,.6)}
 .logo .i{width:20px;height:20px}
@@ -64,22 +64,29 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 7
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 13px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),border-color .2s,background .2s}
 .icon-btn:hover{transform:translateY(-1px);border-color:var(--line2)}
 .icon-btn .i{width:16px;height:16px}
-.tabs{max-width:1180px;margin:12px auto 0;padding:0 max(3vw,16px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;display:inline-flex;align-items:center;gap:8px;font:500 14.5px Inter,sans-serif;height:44px;padding:0 14px;border:0;background:transparent;color:var(--mute);cursor:pointer;position:relative;border-radius:10px 10px 0 0;transition:color .2s}
-.tabs button::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transition:transform .3s var(--ease)}
-.tabs button:hover{color:var(--ink)}
-.tabs button:hover .i{transform:translateY(-1px)}
-.tabs button .i{transition:transform .2s var(--ease)}
-.tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
-.tabs button[aria-selected=true]::after{transform:scaleX(1)}
-.tabs button[aria-selected=true] .i{color:var(--red)}
+.navbtn{display:none}
+.side{position:sticky;top:calc(var(--hh,72px) + 20px);align-self:start;max-height:calc(100vh - var(--hh,72px) - 40px);overflow-y:auto;scrollbar-width:thin;padding:4px 0 12px}
+.grp+.grp{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.gl{font:600 11px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:0 0 6px 12px}
+.side [role=tablist]{display:flex;flex-direction:column;gap:2px}
+.side [role=tab]{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:500 14.5px/1.25 Inter,sans-serif;min-height:40px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;position:relative;transition:color .2s,background .2s}
+.side [role=tab]::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--red);transform:scaleY(0);transition:transform .3s var(--ease)}
+.side [role=tab] .tl{flex:1;min-width:0}
+.side [role=tab]::after{content:attr(data-n);font:500 11.5px "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--mute);opacity:.7}
+.side [role=tab]:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.side [role=tab] .i{transition:transform .2s var(--ease)}
+.side [role=tab]:hover .i{transform:translateX(1px)}
+.side [role=tab][aria-selected=true]{color:var(--ink);font-weight:600;background:var(--surface);box-shadow:0 1px 0 var(--line),0 6px 18px -12px var(--sh)}
+.side [role=tab][aria-selected=true]::before{transform:scaleY(1)}
+.side [role=tab][aria-selected=true] .i{color:var(--red)}
+.side [role=tab]:focus-visible,.navbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px}
 .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font:600 11.5px Inter,sans-serif;padding:0 6px}
 .badge[hidden]{display:none}
 
 /* layout */
-main{max-width:1180px;margin:0 auto;padding:clamp(24px,3.4vw,44px) max(3vw,16px) 40px}
+.shell{max-width:1440px;margin:0 auto;padding:0 max(3vw,16px);display:grid;grid-template-columns:228px minmax(0,1fr);gap:clamp(24px,3vw,44px)}
+main{min-width:0;padding:clamp(24px,3.4vw,44px) 0 40px}
 section[hidden]{display:none}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
 .eyebrow .i{width:15px;height:15px}
@@ -285,15 +292,29 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--red);margin:0}
 .seg button:hover:not([aria-pressed=true]){color:var(--ink);background:var(--surface2)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--surface);font-weight:600}
 @media(max-width:720px){.crow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.crow>span:first-child{grid-column:1/-1;font-weight:500}.crow.h>span:first-child{display:none}.cmpc{padding:20px}.seg{width:100%}.seg button{flex:1 1 auto;justify-content:center;padding:0 10px}}
-footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:12.5px;color:var(--mute)}
+footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:12.5px;color:var(--mute)}
 
 @media(max-width:960px){.grid2,.fric{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl{grid-template-columns:minmax(0,1fr)}.opts{justify-self:start}.fl{flex-direction:row;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.fl button{flex:none}.fl button:hover{transform:translateY(-2px)}}
+@media(max-width:1060px){
+  .shell{display:block}
+  main{padding-top:18px}
+  .side{position:sticky;top:var(--hh,60px);z-index:9;max-height:none;overflow:visible;padding:10px 0;margin:0 calc(-1 * max(3vw,16px));padding-inline:max(3vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+  .navbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 14.5px Inter,sans-serif;cursor:pointer;text-align:left;position:relative}
+  .nb-g{font:600 11px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--red)}
+  .nb-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .navbtn .i{transition:transform .25s var(--ease);color:var(--mute)}
+  .side.open .navbtn .i{transform:rotate(180deg)}
+  .side:has(#bdg:not([hidden])) .navbtn::after{content:"";position:absolute;top:8px;right:38px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+  .navlist{display:none;position:absolute;left:max(3vw,16px);right:max(3vw,16px);top:calc(100% - 4px);max-height:calc(100vh - var(--hh,60px) - 90px);overflow-y:auto;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 18px 40px -16px var(--sh)}
+  .side.open .navlist{display:block}
+  .side [role=tab][aria-selected=true]{background:var(--surface2);box-shadow:none}
+}
 @media(max-width:720px){
   .meta .chip,.brand small,.icon-btn .lbl{display:none}
   .meta .chip.conf{display:inline-flex;padding:4px 8px;font-size:10.5px}
   .meta .chip.conf .i{display:none}
   .meta{flex-wrap:nowrap;gap:6px;flex:none}
-  .hd{flex-wrap:nowrap;padding-top:10px}.brand h1{font-size:17px}.logo{width:34px;height:34px;border-radius:10px}.tabs{margin-top:6px}
+  .hd{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}.brand h1{font-size:17px}.logo{width:34px;height:34px;border-radius:10px}
   .rail{grid-template-columns:repeat(5,minmax(7.2em,1fr));overflow-x:auto;padding-bottom:4px}
   .metrics{grid-template-columns:minmax(0,1fr)}
   .fd,.inc,.pad{padding:20px}
@@ -466,7 +487,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 /* rice */
 .bub{padding:22px 24px}
 .bub{align-self:start}
-@media(min-width:961px){.bub{position:sticky;top:130px}}
+@media(min-width:961px){.bub{position:sticky;top:calc(var(--hh,72px) + 20px)}}
 .bub .fig{position:relative;height:400px}
 .bub .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .bub circle.bb{cursor:pointer;transition:r .4s var(--ease),opacity .2s,stroke-width .2s}
@@ -573,6 +594,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
   <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
   <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
@@ -605,19 +627,44 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
       <a class="icon-btn" href="__logout" aria-label="Sign out"><svg class="i"><use href="#i-logout"/></svg><span class="lbl">Sign out</span></a>
     </div>
   </div>
-  <div class="tabs" role="tablist" aria-label="Concept sections">
-    <button role="tab" id="t-northstar" aria-controls="northstar"><svg class="i"><use href="#i-compass"/></svg>One number</button>
-    <button role="tab" id="t-health" aria-controls="health"><svg class="i"><use href="#i-activity"/></svg>Trip health</button>
-    <button role="tab" id="t-friction" aria-controls="friction"><svg class="i"><use href="#i-msg"/></svg>What users report</button>
-    <button role="tab" id="t-sentiment" aria-controls="sentiment"><svg class="i"><use href="#i-smile"/></svg>Review sentiment</button>
-    <button role="tab" id="t-release" aria-controls="release"><svg class="i"><use href="#i-shield"/></svg>Guarded release</button>
-    <button role="tab" id="t-playbook" aria-controls="playbook"><svg class="i"><use href="#i-rocket"/></svg>Release playbook</button>
-    <button role="tab" id="t-dr" aria-controls="dr"><svg class="i"><use href="#i-globe"/></svg>Region outage drill</button>
-    <button role="tab" id="t-rice" aria-controls="rice"><svg class="i"><use href="#i-scale"/></svg>Trade-offs and RICE</button>
-    <button role="tab" id="t-copilot" aria-controls="copilot"><svg class="i"><use href="#i-sparkles"/></svg>AI copilot<span class="badge" id="bdg" hidden>1</span></button>
-    <button role="tab" id="t-measure" aria-controls="measure"><svg class="i"><use href="#i-target"/></svg>How I'd measure</button>
-  </div>
 </header>
+
+<div class="shell">
+<nav class="side" id="side" aria-label="Concept sections">
+  <button class="navbtn" id="navbtn" type="button" aria-expanded="false" aria-controls="navlist"><span class="nb-g" id="nbg"></span><span class="nb-t" id="nbt"></span><svg class="i"><use href="#i-chev"/></svg></button>
+  <div class="navlist" id="navlist">
+    <div class="grp">
+      <p class="gl" id="g-dir">Direction</p>
+      <div role="tablist" aria-orientation="vertical" aria-labelledby="g-dir">
+        <button role="tab" data-n="01" id="t-northstar" aria-controls="northstar"><svg class="i"><use href="#i-compass"/></svg><span class="tl">One number</span></button>
+        <button role="tab" data-n="02" id="t-rice" aria-controls="rice"><svg class="i"><use href="#i-scale"/></svg><span class="tl">Trade-offs and RICE</span></button>
+        <button role="tab" data-n="03" id="t-measure" aria-controls="measure"><svg class="i"><use href="#i-target"/></svg><span class="tl">How I'd measure</span></button>
+      </div>
+    </div>
+    <div class="grp">
+      <p class="gl" id="g-cus">Customer</p>
+      <div role="tablist" aria-orientation="vertical" aria-labelledby="g-cus">
+        <button role="tab" data-n="04" id="t-health" aria-controls="health"><svg class="i"><use href="#i-activity"/></svg><span class="tl">Trip health</span></button>
+        <button role="tab" data-n="05" id="t-friction" aria-controls="friction"><svg class="i"><use href="#i-msg"/></svg><span class="tl">What users report</span></button>
+        <button role="tab" data-n="06" id="t-sentiment" aria-controls="sentiment"><svg class="i"><use href="#i-smile"/></svg><span class="tl">Review sentiment</span></button>
+      </div>
+    </div>
+    <div class="grp">
+      <p class="gl" id="g-del">Delivery</p>
+      <div role="tablist" aria-orientation="vertical" aria-labelledby="g-del">
+        <button role="tab" data-n="07" id="t-release" aria-controls="release"><svg class="i"><use href="#i-shield"/></svg><span class="tl">Guarded release</span></button>
+        <button role="tab" data-n="08" id="t-playbook" aria-controls="playbook"><svg class="i"><use href="#i-rocket"/></svg><span class="tl">Release playbook</span></button>
+      </div>
+    </div>
+    <div class="grp">
+      <p class="gl" id="g-ops">Operations</p>
+      <div role="tablist" aria-orientation="vertical" aria-labelledby="g-ops">
+        <button role="tab" data-n="09" id="t-dr" aria-controls="dr"><svg class="i"><use href="#i-globe"/></svg><span class="tl">Region outage drill</span></button>
+        <button role="tab" data-n="10" id="t-copilot" aria-controls="copilot"><svg class="i"><use href="#i-sparkles"/></svg><span class="tl">AI copilot</span><span class="badge" id="bdg" hidden>1</span></button>
+      </div>
+    </div>
+  </div>
+</nav>
 
 <main>
   <section id="northstar" role="tabpanel" aria-labelledby="t-northstar">
@@ -661,7 +708,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="health" role="tabpanel" aria-labelledby="t-health" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-activity"/></svg>02 · Trip health</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-activity"/></svg>04 · Trip health</div>
       <h2>Unlock misses its target by the most, and it's fixable</h2>
       <p class="lead">Watch the whole trip, not individual services. Each step has a success target agreed with Product and Ops.</p>
     </div>
@@ -689,7 +736,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="friction" role="tabpanel" aria-labelledby="t-friction" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-msg"/></svg>03 · What users report</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-msg"/></svg>05 · What users report</div>
       <h2>Six friction points, each with a measurable first move</h2>
       <p class="lead">From about 10 recent App Store reviews (rated 3.9 from about 3k ratings) and press coverage. Hypotheses to check with the team, not findings.</p>
     </div>
@@ -701,7 +748,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="sentiment" role="tabpanel" aria-labelledby="t-sentiment" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-smile"/></svg>04 · Review sentiment</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-smile"/></svg>06 · Review sentiment</div>
       <h2>Both stores turned from praise to complaints, and Android users rate the app lower</h2>
       <p class="lead">The latest 500 public reviews from each store in Singapore: App Store from January 2024, Google Play from April 2024, both to November 2026. Scored from star ratings and checked against the review text. Real data, analysed on 26 Nov 2026.</p>
     </div>
@@ -751,7 +798,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="release" role="tabpanel" aria-labelledby="t-release" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-shield"/></svg>05 · Guarded release</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-shield"/></svg>07 · Guarded release</div>
       <h2>Every app release guards unlock success, not just crashes</h2>
       <p class="lead">Version 4.12 rolls out in stages. A stage advances only if unlock success stays within the guardrail. Try it.</p>
     </div>
@@ -773,7 +820,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="playbook" role="tabpanel" aria-labelledby="t-playbook" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-rocket"/></svg>06 · Release playbook</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-rocket"/></svg>08 · Release playbook</div>
       <h2>Ship the binary on a rhythm, release features by switch</h2>
       <p class="lead">One release week for iOS and Android, how each store widens a rollout, and the rings every risky feature passes through. Template cadence, to match the team's.</p>
     </div>
@@ -797,7 +844,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="dr" role="tabpanel" aria-labelledby="t-dr" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-globe"/></svg>07 · Region outage drill</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-globe"/></svg>09 · Region outage drill</div>
       <h2>If the primary AWS region goes down, members can still drive</h2>
       <p class="lead">Services are tiered by how fast they must come back (RTO, Recovery Time Objective) and how much recent data they can lose (RPO, Recovery Point Objective). Run the drill to watch the standby take over.</p>
     </div>
@@ -837,7 +884,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="rice" role="tabpanel" aria-labelledby="t-rice" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-scale"/></svg>08 · Trade-offs and RICE</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-scale"/></svg>02 · Trade-offs and RICE</div>
       <h2>Rank bets with RICE, then link each one to the number it moves</h2>
       <p class="lead">The impact–effort matrix finds the low-hanging fruit; RICE (reach × impact × confidence ÷ effort) turns it into one ranked list. Colour is the North Star driver each bet moves. Edit any figure.</p>
     </div>
@@ -857,7 +904,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="copilot" role="tabpanel" aria-labelledby="t-copilot" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-sparkles"/></svg>09 · AI copilot</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-sparkles"/></svg>10 · AI copilot</div>
       <h2>AI drafts the incident, a person decides</h2>
       <p class="lead">An LLM judge scores every draft first. Nothing reaches customers automatically.</p>
     </div>
@@ -866,7 +913,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="measure" role="tabpanel" aria-labelledby="t-measure" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-target"/></svg>10 · How I'd measure</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-target"/></svg>03 · How I'd measure</div>
       <h2>Every change ties to a number we review each fortnight</h2>
       <p class="lead">Targets are starting proposals, to be set after a 30-day baseline with the team.</p>
     </div>
@@ -884,6 +931,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
     </div>
   </section>
 </main>
+</div>
 <footer>Engineering Strategy · a concept by Tanmoy Bhattacharjee · sample data throughout, except the Review sentiment tab, which uses real public reviews</footer>
 <div class="tip" id="tip" role="tooltip"></div>
 
@@ -902,21 +950,32 @@ $("theme").addEventListener("click",()=>{root.dataset.theme=isDark()?"light":"da
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",paintTheme);
 paintTheme();
 
-/* tabs */
+/* tabs: grouped vertical nav, a picker on narrow screens */
 const tabs=[...document.querySelectorAll('[role=tab]')];
-function show(id,focus){
+const side=$("side"),navbtn=$("navbtn");
+function setNav(o){side.classList.toggle('open',o);navbtn.setAttribute('aria-expanded',o);}
+function show(id,focus,fromClick){
   if(!tabs.some(t=>t.getAttribute('aria-controls')===id))id='northstar';
-  tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus();});
+  tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;
+    if(on){if(focus)t.focus();$("nbt").textContent=t.querySelector('.tl').textContent;$("nbg").textContent=t.closest('.grp').querySelector('.gl').textContent;}});
   if(location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){}}
+  if(fromClick){setNav(false);if(scrollY>0)scrollTo({top:0,behavior:'instant'});}
 }
 tabs.forEach((t,i)=>{
-  t.addEventListener('click',()=>show(t.getAttribute('aria-controls')));
+  t.addEventListener('click',()=>show(t.getAttribute('aria-controls'),false,true));
   t.addEventListener('keydown',e=>{
-    const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+    const d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;
     if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length].getAttribute('aria-controls'),true);}
+    else if(e.key==='Home'||e.key==='End'){e.preventDefault();show(tabs[e.key==='Home'?0:tabs.length-1].getAttribute('aria-controls'),true);}
   });
 });
+navbtn.addEventListener('click',()=>setNav(!side.classList.contains('open')));
+document.addEventListener('click',e=>{if(side.classList.contains('open')&&!side.contains(e.target))setNav(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){setNav(false);navbtn.focus();}});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+const hdr=document.querySelector('header');
+const setHH=()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px');
+setHH();if(window.ResizeObserver)new ResizeObserver(setHH).observe(hdr);else addEventListener('resize',setHH);
 
 /* trip health */
 const stations=[["Register",99.2,99.0,"user-plus"],["Find car",97.6,98.0,"search"],["Book",99.6,99.5,"calendar"],["Unlock",98.1,99.5,"unlock"],["Drive",99.3,99.0,"car"],["Return",97.4,98.0,"pin"],["Pay",99.7,99.5,"card"]];
@@ -1280,7 +1339,9 @@ const ro=new ResizeObserver(redraw);["curveSvg","trafficSvg","rtSvg","bubSvg"].f
 tabs.forEach(t=>t.addEventListener("click",()=>requestAnimationFrame(redraw)));
 renderDR();drawRT();
 }
+try{history.scrollRestoration="manual"}catch(e){}
 show(location.hash.slice(1)||"northstar");
+if(location.hash){const top0=()=>scrollTo(0,0);requestAnimationFrame(top0);addEventListener("load",()=>setTimeout(top0,0),{once:true});}
 }
 </script>
 </body>
