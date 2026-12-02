@@ -329,6 +329,199 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 @keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 22%,transparent)}}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 @keyframes ring{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 25%,transparent)}}
+
+/* ===== prototype: new tabs ===== */
+:root{--blue:light-dark(#2563eb,#6ea4ff);--violet:light-dark(#7c3aed,#b197fc);--own-p:var(--amber);--own-m:var(--blue);--own-s:var(--red);--own-o:var(--ok)}
+.proto-note{display:flex;gap:10px;align-items:center;margin:0 0 22px;padding:10px 14px;border-radius:12px;border:1px dashed var(--line2);background:var(--surface);font-size:13.5px;color:var(--mute)}
+.proto-note .i{color:var(--violet)}
+.own{display:inline-flex;align-items:center;gap:6px;font:600 11.5px Inter,sans-serif;padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 11%,transparent);color:var(--c);white-space:nowrap}
+.own .i{width:13px;height:13px}
+.odot{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
+.tip{position:absolute;z-index:5;pointer-events:none;padding:8px 11px;border-radius:10px;background:var(--ink);color:var(--surface);font-size:12.5px;line-height:1.4;max-width:240px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-weight:600;margin-bottom:2px}
+
+/* north star */
+.nshero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin-bottom:18px}
+.star{padding:24px 26px;position:relative;overflow:hidden}
+.star::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--violet) 18%,transparent),transparent 70%);pointer-events:none}
+.star .k{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.star .k .ico{color:var(--violet);background:color-mix(in srgb,var(--violet) 10%,var(--surface));border-color:color-mix(in srgb,var(--violet) 25%,var(--line))}
+.star .n{font:600 clamp(44px,6vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.star .u{font-size:14px;color:var(--mute);margin-top:8px}
+.star .pill{margin-top:14px}
+.formula{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fx .term{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);min-width:0;transition:transform .2s var(--ease),border-color .2s}
+.fx .term b{font:600 20px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.fx .op{color:var(--mute);font:500 18px Inter,sans-serif}
+.fx .term.hl,.fx .term:hover{transform:translateY(-2px);border-color:var(--c)}
+.funnel{padding:22px 24px}
+.fn-head{display:grid;grid-template-columns:minmax(0,1.15fr) 46px minmax(0,1fr);gap:0;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.fn-row{display:grid;grid-template-columns:minmax(0,1.15fr) 46px minmax(0,1fr);align-items:center;gap:0;padding:6px 0;border-radius:12px;transition:background .2s,opacity .25s}
+.fn.dim .fn-row:not(.hl){opacity:.38}
+.fn-bar{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0}
+.fn-bar .lab{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.fn-bar .lab .i{width:16px;height:16px;color:var(--c)}
+.fn-bar .lab .ct{font:600 16px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.fn-bar .b{height:26px;width:var(--w);border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 65%,var(--surface)),var(--c));transition:width .6s var(--ease),filter .2s;box-shadow:0 10px 24px -14px var(--c)}
+.fn-row.hl .b{filter:saturate(1.2) brightness(1.04)}
+.fn-drop{display:block;text-align:center;font-size:12px;color:var(--mute);margin:-2px 0 2px}
+.fn-link{height:54px}
+.fn-link svg{width:100%;height:100%;overflow:visible}
+.fn-link path{fill:none;stroke:var(--c);stroke-width:2;stroke-dasharray:4 5;opacity:.7}
+.fn-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s,box-shadow .2s,transform .2s var(--ease)}
+.fn-row.hl .fn-card{border-color:var(--c);box-shadow:0 12px 28px -18px var(--sh);transform:translateX(3px)}
+.fn-card .ico{width:34px;height:34px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface));border-color:color-mix(in srgb,var(--c) 28%,var(--line));grid-row:1/3}
+.fn-card .t{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fn-card .m{font-size:12.5px;color:var(--mute);grid-column:2}
+.fn-card .val{font:600 18px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:3;text-align:right;min-width:4.2em}
+.fn-card input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--c);margin-top:4px}
+.fn-card.root input{display:none}
+.nsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.sens .row2{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.6em;gap:12px;align-items:center;font-size:13.5px;margin-bottom:12px}
+.sens .trk{height:12px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.sens .trk i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:999px;transition:width .5s var(--ease)}
+.sens em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dora-map{display:grid;gap:10px}
+.dm{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:6px;font-size:13.5px}
+.dm .a,.dm .z{padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2)}
+.dm .a{display:flex;align-items:center;gap:8px}
+.dm .a .i{color:var(--violet);width:16px;height:16px}
+.dm .z{display:flex;align-items:center;gap:8px;border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.dm svg{width:34px;height:14px;overflow:visible}
+.dm svg path{stroke:var(--violet);stroke-width:2;fill:none;stroke-dasharray:4 4}
+.dm svg polygon{fill:var(--violet)}
+
+/* playbook */
+.gantt{padding:22px 24px}
+.gt{display:grid;grid-template-columns:8.5em repeat(5,minmax(0,1fr));row-gap:10px;align-items:center;position:relative}
+.gt .dh{font-size:12px;font-weight:600;color:var(--mute);text-align:center;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.gt .ln{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.gt .ln .i{width:16px;height:16px;color:var(--mute)}
+.gb{height:34px;border-radius:10px;margin:0 3px;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12.5px;font-weight:600;color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 75%,var(--surface)),var(--c));white-space:nowrap;overflow:hidden;cursor:default;transition:transform .2s var(--ease),box-shadow .2s;transform-origin:left}
+.gb:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px var(--c)}
+.gb .i{width:14px;height:14px;flex:none}
+.gdots{display:flex;justify-content:space-around;align-items:center;height:34px}
+.gdots i{width:10px;height:10px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 4px color-mix(in srgb,var(--violet) 15%,transparent)}
+.pbgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.curve{padding:22px 24px}
+.curve .fig{position:relative;height:250px}
+.curve .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rings{padding:22px 24px}
+.rwrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center}
+.rwrap svg{width:200px;height:200px;overflow:visible}
+.rwrap circle.r{fill:color-mix(in srgb,var(--c) 10%,transparent);stroke:color-mix(in srgb,var(--c) 45%,transparent);stroke-width:1.5;cursor:pointer;transition:fill .2s,stroke-width .2s}
+.rwrap circle.r.on{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:3}
+.rwrap text{font:600 11px Inter,sans-serif;fill:var(--ink);pointer-events:none}
+.rd{display:grid}
+.rd .rdi{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s var(--ease),visibility 0s .25s}
+.rd .rdi.on{visibility:visible;opacity:1;transition:opacity .25s var(--ease)}
+.rwrap svg{flex:none}
+.rd h4{margin:0 0 4px;font:600 18px "Inter Tight",sans-serif}
+.rd .kv2{display:grid;gap:8px;margin-top:10px;font-size:13.5px}
+.rd .kv2 div{display:flex;gap:10px;align-items:flex-start}
+.rd .kv2 .i{width:16px;height:16px;margin-top:2px;flex:none}
+
+/* dr */
+.arch{padding:22px 24px}
+.users{display:flex;justify-content:center;gap:28px;margin-bottom:6px}
+.uc{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);font-size:13.5px;font-weight:600}
+.uc .i{width:16px;height:16px;color:var(--blue)}
+.traffic{position:relative;height:56px}
+.traffic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.traffic path{fill:none;stroke-width:2.5;stroke-dasharray:6 6;transition:opacity .4s}
+.regions{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:stretch}
+.region{border-radius:16px;border:1.5px solid var(--line2);padding:16px;background:var(--surface2);position:relative;transition:opacity .4s,filter .4s,border-color .4s}
+.region .rh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.region .rh .ico{width:34px;height:34px}
+.region .rh b{display:block;font-size:14.5px}
+.region .rh small{font-size:12px;color:var(--mute)}
+.region .svc{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:13px;margin-bottom:6px}
+.region .svc .l{display:flex;align-items:center;gap:8px}
+.region .svc .i{width:15px;height:15px;color:var(--mute)}
+.region.prim{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.region.down{border-color:var(--red);background:color-mix(in srgb,var(--red) 5%,var(--surface2))}
+.region.down>.rh,.region.down>#svcA{opacity:.4;filter:grayscale(1)}
+.region .outage{margin-top:8px;display:none;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--red);color:#fff;font-weight:600;font-size:13px;filter:none}
+.region.down .outage{display:flex}
+.region.live{border-color:var(--ok);box-shadow:0 14px 30px -20px var(--ok)}
+.repl{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;font-size:11.5px;color:var(--mute);text-align:center}
+.repl svg{width:80px;height:24px;overflow:visible}
+.repl path{stroke:var(--violet);stroke-width:2;fill:none;stroke-dasharray:5 5}
+.drbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
+.recov{padding:22px 24px}
+.recrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;gap:12px;align-items:center;margin-bottom:14px;font-size:13.5px}
+.rtrk{position:relative;height:14px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.rtrk i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--c);width:0;transition:width 1.6s var(--ease)}
+.rtrk .goal{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:2px}
+.recrow em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rtline{padding:22px 24px}
+.rtline .fig{position:relative;height:170px}
+.rtline .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tseg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tseg button{border:0;background:var(--surface);color:var(--mute);font:600 13px Inter,sans-serif;height:34px;padding:0 12px;cursor:pointer}
+.tseg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+
+/* rice */
+.bub{padding:22px 24px}
+.bub{align-self:start}
+@media(min-width:961px){.bub{position:sticky;top:130px}}
+.bub .fig{position:relative;height:400px}
+.bub .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bub circle.bb{cursor:pointer;transition:r .4s var(--ease),opacity .2s,stroke-width .2s}
+.ricegrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.rl{display:grid;gap:10px}
+.ri{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s,transform .2s var(--ease),box-shadow .2s}
+.ri.hl{border-color:var(--c);transform:translateX(-3px);box-shadow:0 12px 26px -18px var(--sh)}
+.ri .rt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ri .rn{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.ri .rk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px Inter,sans-serif;background:var(--surface2);border:1px solid var(--line);flex:none}
+.ri:first-child .rk{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.ri .rs{font:600 20px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.ri .rtrk2{height:6px;border-radius:999px;background:var(--surface2);margin:8px 0;overflow:hidden}
+.ri .rtrk2 i{display:block;height:100%;background:var(--c);width:var(--w);border-radius:999px;transition:width .5s var(--ease)}
+.ri .in4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ri .in4 label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.ri .in4 input{width:100%;height:32px;border-radius:8px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink);font:500 14px Inter,sans-serif;padding:0 8px;font-variant-numeric:tabular-nums}
+.ri .in4 input:focus{outline:2px solid var(--c);outline-offset:0}
+.opts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.o3{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+.o3.win{border-color:var(--ok);box-shadow:0 14px 30px -20px var(--ok);transform:translateY(-3px)}
+.o3 .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600;font-size:14px}
+.o3 .sc{font:600 26px "Inter Tight",sans-serif}
+.o3 .scrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.o3 .pick{flex:none;white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .25s}
+.o3.win .pick{visibility:visible;opacity:1}
+.o3 .mini{display:grid;gap:6px;font-size:12px;color:var(--mute)}
+.o3 .mini span{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;align-items:center}
+.o3 .mini i{display:block;height:6px;border-radius:999px;background:var(--c);width:var(--w)}
+.wts{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0 0 14px}
+
+#defs{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:960px){#defs{grid-template-columns:repeat(2,minmax(0,1fr))}.nshero,.nsgrid,.pbgrid,.ricegrid{grid-template-columns:minmax(0,1fr)}.opts3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+  .fn-head{display:none}
+  .fn-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line);border-radius:0}
+  .fn-link{display:none}
+  .fn-bar{justify-content:flex-start}
+  .regions{grid-template-columns:minmax(0,1fr)}
+  .repl{flex-direction:row;padding:10px 0}.repl svg{transform:rotate(90deg);width:40px}
+  .traffic{display:none}
+  .rwrap{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .gantt{overflow-x:auto}.gt{min-width:560px}
+  .recrow{grid-template-columns:minmax(0,1fr) 5.5em}.recrow .rtrk{grid-column:1/-1;grid-row:2}
+  .ri .in4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sens .row2{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .fn-link path,.dm svg path,.repl path,.traffic path.flow{animation:dash 1.2s linear infinite}
+  .gb{animation:grow .7s var(--ease) both;animation-delay:calc(var(--d,0)*70ms + .15s)}
+  .fn-bar .b{animation:grow .8s var(--ease) both;animation-delay:calc(var(--d,0)*90ms + .1s);transform-origin:center}
+  .rwrap circle.r.on{animation:breathe 2.4s ease-in-out infinite}
+}
+@keyframes dash{to{stroke-dashoffset:-18}}
+@keyframes breathe{50%{stroke-width:5}}
 </style>
 </head>
 <body>
@@ -380,6 +573,22 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1zM2 16l3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1zM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7c-1-1.5-2.5-2-4-1.8C5.5 5.5 4 7.7 4 10.5 4 15 7 20 9 20c1 0 1.6-.6 3-.6s2 .6 3 .6c2 0 5-5 5-9.5 0-2.8-1.5-5-4-5.3C14.5 5 13 5.5 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 10h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM5 10a7 7 0 0 1 14 0M8 4 6.5 2M16 4l1.5-2M2 11v5M22 11v5M9 7h.01M15 7h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20M5.8 5.8A7 7 0 0 0 7 20h10a5 5 0 0 0 2.8-.9M22 15.5A5 5 0 0 0 17 10h-1.3A7 7 0 0 0 10 5.2"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+
 </svg>
 
 <header>
@@ -397,19 +606,62 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
     </div>
   </div>
   <div class="tabs" role="tablist" aria-label="Concept sections">
+    <button role="tab" id="t-northstar" aria-controls="northstar"><svg class="i"><use href="#i-compass"/></svg>One number</button>
     <button role="tab" id="t-health" aria-controls="health"><svg class="i"><use href="#i-activity"/></svg>Trip health</button>
     <button role="tab" id="t-friction" aria-controls="friction"><svg class="i"><use href="#i-msg"/></svg>What users report</button>
     <button role="tab" id="t-sentiment" aria-controls="sentiment"><svg class="i"><use href="#i-smile"/></svg>Review sentiment</button>
     <button role="tab" id="t-release" aria-controls="release"><svg class="i"><use href="#i-shield"/></svg>Guarded release</button>
+    <button role="tab" id="t-playbook" aria-controls="playbook"><svg class="i"><use href="#i-rocket"/></svg>Release playbook</button>
+    <button role="tab" id="t-dr" aria-controls="dr"><svg class="i"><use href="#i-globe"/></svg>Region outage drill</button>
+    <button role="tab" id="t-rice" aria-controls="rice"><svg class="i"><use href="#i-scale"/></svg>Trade-offs and RICE</button>
     <button role="tab" id="t-copilot" aria-controls="copilot"><svg class="i"><use href="#i-sparkles"/></svg>AI copilot<span class="badge" id="bdg" hidden>1</span></button>
     <button role="tab" id="t-measure" aria-controls="measure"><svg class="i"><use href="#i-target"/></svg>How I'd measure</button>
   </div>
 </header>
 
 <main>
-  <section id="health" role="tabpanel" aria-labelledby="t-health">
+  <section id="northstar" role="tabpanel" aria-labelledby="t-northstar">
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-activity"/></svg>01 · Trip health</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-compass"/></svg>01 · One number</div>
+      <h2>Every team moves one number: frictionless trips</h2>
+      <p class="lead">Product, mobile, SRE and ops each own one driver of the same number. Hover a stage to see who owns it; drag a slider to see what it is worth.</p>
+    </div>
+    <div class="nshero">
+      <div class="card star">
+        <div class="k"><span class="ico"><svg class="i"><use href="#i-compass"/></svg></span>North Star · per 1,000 searches</div>
+        <div class="n" id="nsN">0</div>
+        <div class="u">frictionless trips: booked, unlocked and completed with no support contact or disputed charge</div>
+        <span class="pill" id="nsD">at today's sample rates</span>
+      </div>
+      <div class="card formula">
+        <div class="ttl" style="margin:0"><span class="ico"><svg class="i"><use href="#i-layers"/></svg></span><div><h3>Four drivers multiply into it</h3><div class="note">Each driver has one owning team; nobody can hit the number alone</div></div></div>
+        <div class="fx" id="fx"></div>
+      </div>
+    </div>
+    <div class="card funnel fn" id="fn">
+      <div class="fn-head"><span>Funnel per 1,000 searches</span><span></span><span>Owner and their own metric</span></div>
+      <div id="fnRows"></div>
+    </div>
+    <div class="nsgrid">
+      <div class="card pad sens">
+        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-zap"/></svg></span><div><h3>Which lever is worth the most?</h3><div class="note">Extra frictionless trips per 1,000 searches from +1 point on each driver</div></div></div>
+        <div id="sens"></div>
+        <p class="note" style="margin:4px 0 0">Points are not equally cheap. This is where RICE comes in.</p>
+      </div>
+      <div class="card pad">
+        <div class="ttl"><span class="ico"><svg class="i" style="color:var(--violet)"><use href="#i-branch"/></svg></span><div><h3>How engineering's DORA metrics feed it</h3><div class="note">Delivery health shows up in the drivers, not in a separate report</div></div></div>
+        <div class="dora-map" id="dmap"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:18px">
+      <div class="ttl"><span class="ico"><svg class="i"><use href="#i-book"/></svg></span><div><h3>How to read this</h3><div class="note">Shown per 1,000 searches so no figure claims to be GetGo's real volume. The rates are illustrative: plug in real numbers and the tree works the same way.</div></div></div>
+      <div class="metrics" id="defs"></div>
+    </div>
+  </section>
+
+  <section id="health" role="tabpanel" aria-labelledby="t-health" hidden>
+    <div>
+      <div class="eyebrow"><svg class="i"><use href="#i-activity"/></svg>02 · Trip health</div>
       <h2>Unlock misses its target by the most, and it's fixable</h2>
       <p class="lead">Watch the whole trip, not individual services. Each step has a success target agreed with Product and Ops.</p>
     </div>
@@ -437,7 +689,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="friction" role="tabpanel" aria-labelledby="t-friction" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-msg"/></svg>02 · What users report</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-msg"/></svg>03 · What users report</div>
       <h2>Six friction points, each with a measurable first move</h2>
       <p class="lead">From about 10 recent App Store reviews (rated 3.9 from about 3k ratings) and press coverage. Hypotheses to check with the team, not findings.</p>
     </div>
@@ -449,7 +701,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="sentiment" role="tabpanel" aria-labelledby="t-sentiment" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-smile"/></svg>03 · Review sentiment</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-smile"/></svg>04 · Review sentiment</div>
       <h2>Both stores turned from praise to complaints, and Android users rate the app lower</h2>
       <p class="lead">The latest 500 public reviews from each store in Singapore: App Store from January 2024, Google Play from April 2024, both to November 2026. Scored from star ratings and checked against the review text. Real data, analysed on 26 Nov 2026.</p>
     </div>
@@ -499,7 +751,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="release" role="tabpanel" aria-labelledby="t-release" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-shield"/></svg>04 · Guarded release</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-shield"/></svg>05 · Guarded release</div>
       <h2>Every app release guards unlock success, not just crashes</h2>
       <p class="lead">Version 4.12 rolls out in stages. A stage advances only if unlock success stays within the guardrail. Try it.</p>
     </div>
@@ -519,9 +771,93 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
     <p class="note" style="margin-top:12px">A stage needs at least 300 unlocks before it is judged, so small cohorts don't raise false alarms. Sample data.</p>
   </section>
 
+  <section id="playbook" role="tabpanel" aria-labelledby="t-playbook" hidden>
+    <div>
+      <div class="eyebrow"><svg class="i"><use href="#i-rocket"/></svg>06 · Release playbook</div>
+      <h2>Ship the binary on a rhythm, release features by switch</h2>
+      <p class="lead">One release week for iOS and Android, how each store widens a rollout, and the rings every risky feature passes through. Template cadence, to match the team's.</p>
+    </div>
+    <div class="card gantt">
+      <div class="ttl"><span class="ico"><svg class="i"><use href="#i-calendar"/></svg></span><div><h3>One release week, Monday to Friday</h3><div class="note">Rollouts widen mid-week and hold over the weekend; on-call watches alerts only. Hover a bar for details</div></div></div>
+      <div class="gt" id="gantt"></div>
+    </div>
+    <div class="pbgrid">
+      <div class="card curve">
+        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-chart"/></svg></span><div><h3>How each store widens a rollout</h3><div class="note">iOS follows Apple's fixed 7-day curve, which we pause over weekends; Android steps are ours to choose</div></div></div>
+        <div class="fig"><svg id="curveSvg" role="img" aria-label="Rollout percentage by day for iOS phased release and Android staged rollout"></svg></div>
+        <div class="legend note" style="margin-top:10px"><span><i style="background:var(--mute)"></i>iOS phased release (fixed)</span><span><i style="background:var(--ok)"></i>Android staged rollout (our steps)</span><span><i style="background:var(--red)"></i>Guardrail check</span></div>
+      </div>
+      <div class="card rings">
+        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-flag"/></svg></span><div><h3>Feature rings</h3><div class="note">Server-side flags; tap a ring</div></div></div>
+        <div class="rwrap"><svg id="ringSvg" viewBox="0 0 200 200" role="img" aria-label="Four concentric rollout rings"></svg><div class="rd" id="ringDet" aria-live="polite"></div></div>
+        <div class="row" style="margin-top:14px"><button class="btn sec" id="ringNext"><svg class="i"><use href="#i-forward"/></svg>Next ring</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dr" role="tabpanel" aria-labelledby="t-dr" hidden>
+    <div>
+      <div class="eyebrow"><svg class="i"><use href="#i-globe"/></svg>07 · Region outage drill</div>
+      <h2>If the primary AWS region goes down, members can still drive</h2>
+      <p class="lead">Services are tiered by how fast they must come back (RTO, Recovery Time Objective) and how much recent data they can lose (RPO, Recovery Point Objective). Run the drill to watch the standby take over.</p>
+    </div>
+    <div class="card arch">
+      <div class="users"><span class="uc"><svg class="i"><use href="#i-phone"/></svg>Member apps</span><span class="uc"><svg class="i"><use href="#i-car"/></svg>Fleet telematics</span></div>
+      <div class="traffic"><svg id="trafficSvg"></svg></div>
+      <div class="regions">
+        <div class="region prim" id="regA">
+          <div class="rh"><span class="ico ok"><svg class="i"><use href="#i-server"/></svg></span><div><b>AWS Singapore · primary</b><small>ap-southeast-1 · serving traffic</small></div></div>
+          <div id="svcA"></div>
+          <div class="outage"><svg class="i"><use href="#i-cloud-off"/></svg>Region unavailable</div>
+        </div>
+        <div class="repl"><svg viewBox="0 0 80 24"><path d="M2 12H76"/><polygon points="76,7 80,12 76,17"/></svg>Database replication<br>and backups</div>
+        <div class="region" id="regB">
+          <div class="rh"><span class="ico"><svg class="i"><use href="#i-server"/></svg></span><div><b>Second AWS region · standby</b><small id="regBsub">warm standby for Tier 1</small></div></div>
+          <div id="svcB"></div>
+        </div>
+      </div>
+      <div class="drbar">
+        <div class="row"><button class="btn red" id="drill"><svg class="i"><use href="#i-zap"/></svg>Simulate region outage</button><button class="btn sec" id="drReset"><svg class="i"><use href="#i-replay"/></svg>Reset</button></div>
+        <span class="note" id="drMsg">Standby is idle. Tier 1 data replicates continuously.</span>
+      </div>
+    </div>
+    <div class="pbgrid">
+      <div class="card recov">
+        <div class="ttl"><span class="ico red"><svg class="i"><use href="#i-timer"/></svg></span><div><h3>Recovery against each tier's RTO</h3><div class="note">The black tick is each tier's Recovery Time Objective; bars fill during the drill</div></div></div>
+        <div id="recRows"></div>
+        <div class="fixes"><svg class="i"><use href="#i-unlock"/></svg><p>Cars keep unlocking throughout: phones hold a signed offline key, and trip events sync once the standby is up.</p></div>
+      </div>
+      <div class="card rtline">
+        <div class="ttl" style="flex-wrap:wrap"><span class="ico"><svg class="i"><use href="#i-clock"/></svg></span><div><h3>RTO and RPO on one timeline</h3><div class="note"><b style="color:var(--amber)">RPO, Recovery Point Objective:</b> how much recent data we can afford to lose, before the failure. <b style="color:var(--red)">RTO, Recovery Time Objective:</b> how long the service can be down, after it.</div></div></div>
+        <div class="tseg" id="tierSeg" role="group" aria-label="Tier"></div>
+        <div class="fig" style="margin-top:12px"><svg id="rtSvg" role="img" aria-label="Timeline showing RPO before the failure and RTO after it"></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rice" role="tabpanel" aria-labelledby="t-rice" hidden>
+    <div>
+      <div class="eyebrow"><svg class="i"><use href="#i-scale"/></svg>08 · Trade-offs and RICE</div>
+      <h2>Rank bets with RICE, then link each one to the number it moves</h2>
+      <p class="lead">The impact–effort matrix finds the low-hanging fruit; RICE (reach × impact × confidence ÷ effort) turns it into one ranked list. Colour is the North Star driver each bet moves. Edit any figure.</p>
+    </div>
+    <div class="ricegrid">
+      <div class="card bub">
+        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-target"/></svg></span><div><h3>Impact against effort</h3><div class="note">Top left is the low-hanging fruit. Bubble size is confidence</div></div></div>
+        <div class="fig"><svg id="bubSvg" role="img" aria-label="Impact against effort matrix with four quadrants"></svg></div>
+      </div>
+      <div class="rl" id="riceList"></div>
+    </div>
+    <div class="card pad" style="margin-top:18px">
+      <div class="ttl"><span class="ico"><svg class="i"><use href="#i-scale"/></svg></span><div><h3>When a deadline meets a fragile service</h3><div class="note">Example: a ZipZap promo due in 3 weeks; the booking service had incidents this quarter. Weight what matters</div></div></div>
+      <div class="wts"><label for="wS">Speed <input type="range" id="wS" min="0" max="10" step="1" value="5"></label><label for="wR">Safety <input type="range" id="wR" min="0" max="10" step="1" value="6"></label><label for="wC">Cost <input type="range" id="wC" min="0" max="10" step="1" value="3"></label></div>
+      <div class="opts3" id="opts3"></div>
+    </div>
+  </section>
+
   <section id="copilot" role="tabpanel" aria-labelledby="t-copilot" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-sparkles"/></svg>05 · AI copilot</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-sparkles"/></svg>09 · AI copilot</div>
       <h2>AI drafts the incident, a person decides</h2>
       <p class="lead">An LLM judge scores every draft first. Nothing reaches customers automatically.</p>
     </div>
@@ -530,7 +866,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="measure" role="tabpanel" aria-labelledby="t-measure" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-target"/></svg>06 · How I'd measure</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-target"/></svg>10 · How I'd measure</div>
       <h2>Every change ties to a number we review each fortnight</h2>
       <p class="lead">Targets are starting proposals, to be set after a 30-day baseline with the team.</p>
     </div>
@@ -549,6 +885,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
   </section>
 </main>
 <footer>Engineering Strategy · a concept by Tanmoy Bhattacharjee · sample data throughout, except the Review sentiment tab, which uses real public reviews</footer>
+<div class="tip" id="tip" role="tooltip"></div>
 
 <script>
 {
@@ -568,7 +905,7 @@ paintTheme();
 /* tabs */
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function show(id,focus){
-  if(!tabs.some(t=>t.getAttribute('aria-controls')===id))id='health';
+  if(!tabs.some(t=>t.getAttribute('aria-controls')===id))id='northstar';
   tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus();});
   if(location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){}}
 }
@@ -741,7 +1078,209 @@ const metrics=[["Unlock success","98.1% now, 99.5% target","per app version and 
 $("metrics").innerHTML=metrics.map((m,i)=>`<div class="mt card lift" style="--d:${i}"><span class="ico${i<2?" red":""}">${I(m[3])}</span><b>${esc(m[0])}</b><span class="d">${esc(m[1])}</span><span class="note">${esc(m[2])}</span></div>`).join("");
 
 renderRel();
-show(location.hash.slice(1)||"health");
+/* ===== new tabs: one number, release playbook, region drill, trade-offs ===== */
+{
+
+const fmt=n=>Math.round(n).toLocaleString("en-SG");const f1=n=>{const r=Math.round(n*10)/10;return Number.isInteger(r)?r.toLocaleString("en-SG"):r.toLocaleString("en-SG",{minimumFractionDigits:1,maximumFractionDigits:1});};
+const tip=$("tip");
+const showTip=(e,html)=>{tip.innerHTML=html;tip.classList.add("on");const x=e.pageX+14,y=e.pageY+14;const mw=Math.min(240,innerWidth-24);tip.style.left=Math.min(x,scrollX+innerWidth-mw-12)+"px";tip.style.top=y+"px";};
+const hideTip=()=>tip.classList.remove("on");
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ===== One number ===== */
+const OWN={d:{n:"Demand",c:"var(--mute)",ic:"search"},p:{n:"Product",c:"var(--own-p)",ic:"users"},m:{n:"Mobile EM",c:"var(--own-m)",ic:"phone"},s:{n:"SRE",c:"var(--own-s)",ic:"server"},o:{n:"Ops and support",c:"var(--own-o)",ic:"headset"}};
+const ST=[
+ {nm:"Searches",ic:"search",own:"d",base:1000,metric:"Every 1,000 searches in the app; fleet availability and marketing drive volume",fixed:true},
+ {nm:"Booked",ic:"calendar",own:"p",v:30,min:20,max:40,step:1,metric:"Search-to-booking conversion; RICE-ranked bets",short:"book"},
+ {nm:"Flows completed",ic:"phone",own:"m",v:96,min:90,max:99.5,step:.5,metric:"Login, verification, photo and payment steps; crash-free sessions",short:"flows"},
+ {nm:"Unlocked",ic:"unlock",own:"s",v:98.1,min:95,max:99.9,step:.1,metric:"Unlock success SLO and its error budget",short:"unlock"},
+ {nm:"Frictionless trips",ic:"check-circle",own:"o",v:92,min:85,max:99,step:.5,metric:"No support contact or disputed charge; car condition",short:"smooth"}];
+const BASE=ST.slice(1).reduce((a,s)=>a*s.v/100,ST[0].base);
+const counts=()=>{const c=[ST[0].base];for(let i=1;i<ST.length;i++)c.push(c[i-1]*ST[i].v/100);return c;};
+let shownN=0,anim;
+function countTo(t){cancelAnimationFrame(anim);const s=shownN,st=performance.now();const step=now=>{const k=Math.min(1,(now-st)/450),e=1-(1-k)**3;shownN=s+(t-s)*e;$("nsN").textContent=fmt(shownN);if(k<1)anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}
+function buildNS(){
+  $("fnRows").innerHTML=ST.map((s,i)=>{const o=OWN[s.own];
+    const drop=i>0?`<div class="fn-row" style="padding:0"><span class="fn-drop" id="drop${i}"></span><span></span><span></span></div>`:"";
+    return drop+`<div class="fn-row" data-i="${i}" style="--c:${o.c}">
+      <div class="fn-bar"><span class="lab">${I(s.ic)}${esc(s.nm)} <span class="ct" id="ct${i}"></span></span><div class="b" style="--w:30%;--d:${i}"></div></div>
+      <div class="fn-link"><svg viewBox="0 0 46 54" preserveAspectRatio="none"><path d="M2 27 H44"/><circle cx="44" cy="27" r="3" style="fill:var(--c)"/></svg></div>
+      <div class="fn-card${s.fixed?" root":""}"><span class="ico">${I(o.ic)}</span><div class="t">${esc(s.nm)} <span class="own" style="--c:${o.c}">${esc(o.n)}</span></div><div class="m">${esc(s.metric)}</div><div class="val" id="val${i}"></div>${s.fixed?"":`<input type="range" id="sl${i}" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" aria-label="${esc(s.nm)} rate">`}</div>
+    </div>`;}).join("");
+  const dm=[["zap","Deployment frequency and lead time","p","Search to booking","faster experiments"],["octagon","Change failure and rework rate","m","Flows completed","fewer broken releases"],["replay","Failed deployment recovery time","s","Unlock success","shorter outages"],["shield","Journey SLOs reaching members","o","No contact or dispute","fewer support calls"]];
+  $("dmap").innerHTML=dm.map(d=>`<div class="dm" style="--c:${OWN[d[2]].c}"><span class="a">${I(d[0])}${esc(d[1])}</span><svg viewBox="0 0 34 14"><path d="M0 7H28"/><polygon points="28,2 34,7 28,12"/></svg><span class="z"><span class="odot"></span>${esc(d[3])}</span></div>`).join("");
+  ST.forEach((s,i)=>{if(!s.fixed)$("sl"+i).addEventListener("input",e=>{s.v=+e.target.value;updNS();});});
+  const fn=$("fn");
+  fn.addEventListener("mouseover",e=>{const r=e.target.closest(".fn-row[data-i]");fn.querySelectorAll(".fn-row").forEach(x=>x.classList.toggle("hl",x===r));fn.classList.toggle("dim",!!r);hlTerm(r?+r.dataset.i:-1);});
+  fn.addEventListener("mouseleave",()=>{fn.classList.remove("dim");fn.querySelectorAll(".fn-row").forEach(x=>x.classList.remove("hl"));hlTerm(-1);});
+  updNS();
+}
+function hlTerm(i){document.querySelectorAll("#fx .term").forEach(t=>t.classList.toggle("hl",+t.dataset.i===i));}
+function updNS(){
+  const c=counts(),n=c[c.length-1];
+  c.forEach((v,i)=>{const b=document.querySelector(`.fn-row[data-i="${i}"] .b`);b.style.setProperty("--w",Math.max(v/c[0]*100,8)+"%");$("ct"+i).textContent=i?f1(v):fmt(v);$("val"+i).textContent=i?ST[i].v.toFixed(ST[i].step<1?1:0)+"%":fmt(v);
+    if(i){$("drop"+i).textContent=`▾ ${f1(c[i-1]-v)} lost here (${(100-ST[i].v).toFixed(1)}%)`;}});
+  countTo(n);
+  const d=n-BASE;const p=$("nsD");p.className="pill "+(Math.abs(d)<1?"":d>0?"ok":"red");p.textContent=Math.abs(d)<1?"at today's sample rates":`${d>0?"+":"−"}${Math.abs(d).toFixed(1)} per 1,000 searches vs today`;
+  $("fx").innerHTML=ST.map((s,i)=>{const o=OWN[s.own];const val=i?s.v.toFixed(s.step<1?1:0)+"%":fmt(s.base);return (i?`<span class="op">×</span>`:"")+`<span class="term" data-i="${i}" style="--c:${o.c}"><span class="own" style="--c:${o.c}">${esc(o.n)}</span><b>${val}</b></span>`;}).join("")+`<span class="op">=</span><span class="term" style="--c:var(--violet)"><span class="own" style="--c:var(--violet)">North Star</span><b>${fmt(n)}</b></span>`;
+  document.querySelectorAll("#fx .term[data-i]").forEach(t=>{t.addEventListener("mouseenter",()=>{const r=document.querySelector(`.fn-row[data-i="${t.dataset.i}"]`);$("fn").classList.add("dim");r.classList.add("hl");});t.addEventListener("mouseleave",()=>{$("fn").classList.remove("dim");document.querySelectorAll(".fn-row").forEach(x=>x.classList.remove("hl"));});});
+  const sens=ST.slice(1).map((s,k)=>{const i=k+1;const up=Math.min(s.v+1,100);return {s,gain:n*(up/s.v)-n};}).sort((a,b)=>b.gain-a.gain);const mx=sens[0].gain||1;
+  $("sens").innerHTML=sens.map(x=>{const o=OWN[x.s.own];return `<div class="row2" style="--c:${o.c}"><span style="display:flex;align-items:center;gap:8px"><span class="odot"></span>${esc(x.s.nm)}</span><div class="trk"><i style="--w:${(x.gain/mx*100).toFixed(0)}%"></i></div><em>+${f1(x.gain)}</em></div>`;}).join("");
+}
+buildNS();
+const DEFS=[["p","users","Booking conversion · 30%","Of every 100 searches, 30 become a booking.","The biggest drop, so a point here is worth the most trips."],
+ ["m","phone","Flows completed · 96%","Of every 100 bookings, 96 get through login, verification, photos and payment.","App friction; the top complaint in real reviews."],
+ ["s","unlock","Unlock success · 98.1%","Of every 100 trips started, 98.1 unlock on the first try.","A failed unlock strands a member at the car."],
+ ["o","headset","Smooth after-trip · 92%","Of every 100 trips, 92 need no support contact and have no disputed charge.","Each contact costs money and trust."]];
+$("defs").innerHTML=DEFS.map((d,i)=>`<div class="mt card lift" style="--d:${i};--c:${OWN[d[0]].c}"><span class="ico" style="color:var(--c)">${I(d[1])}</span><b>${esc(d[2])}</b><span class="d">${esc(d[3])}</span><span class="note"><b style="display:inline;font:600 12.5px Inter,sans-serif;color:var(--ink)">Impact:</b> ${esc(d[4])}</span></div>`).join("");
+
+
+/* ===== Release playbook ===== */
+const DAYS=["Mon","Tue","Wed","Thu","Fri"];
+const LANES=[["Shared KMP","share"],["Android","android"],["iOS","apple"],["Backend","server"]];
+const GB=[
+ [0,0,1,"Shared changes merged","var(--violet)","branch","Kotlin shared by both apps is frozen first. Both iOS and Android review it; contract tests run on each platform."],
+ [1,0,0,"Branch cut","var(--mute)","branch","Release branch cut from trunk on Monday morning. Anything unfinished ships dark behind a flag."],
+ [1,1,1,"QA and guardrails","var(--blue)","check","Regression suite, device lab, and unlock and booking smoke tests on real cars."],
+ [1,2,2,"1% → 5%","var(--ok)","rocket","Play staged rollout starts mid-week, with the whole team around. Watch crash-free sessions, ANRs and unlock success per app version."],
+ [1,3,3,"20% → 50%","var(--ok)","rocket","Widen only if every guardrail held for 24 hours."],
+ [1,4,4,"Hold · 100% Mon","var(--mute)","clock","No widening on Fridays. The rollout holds over the weekend and goes to 100% on Monday if guardrails held."],
+ [2,0,0,"Branch cut","var(--mute)","branch","Same trunk, same day as Android."],
+ [2,1,1,"QA, then submit","var(--amber)","file","Same checks on iOS devices, then submitted for App Store review with phased release turned on."],
+ [2,2,3,"Phased release 1% → 2%","var(--ok)","rocket","Released mid-week once approved. Apple widens it automatically each day."],
+ [2,4,4,"Pause for weekend","var(--mute)","clock","Phased release paused on Friday so it doesn't widen unattended. Resumed Monday. Apple allows pauses of up to 30 days."]];
+function buildGantt(){
+  let h=`<span></span>`+DAYS.map(d=>`<span class="dh">${d}</span>`).join("");
+  LANES.forEach((l,li)=>{h+=`<span class="ln" style="grid-row:${li+2}">${I(l[1])}${l[0]}</span>`;
+    if(li===3)h+=`<div class="gdots" style="grid-row:5;grid-column:2/6" data-tip="Backend deploys|Small deploys behind flags, Monday to Thursday. Not tied to the app train.">${DAYS.slice(0,4).map(()=>"<i></i>").join("")}</div><div class="gb" style="grid-row:5;grid-column:6/7;--c:var(--mute)" data-tip="Friday|No risky deploys on Fridays. Fixes only, so nobody's weekend is spent on a rollback.">${I("shield")}<span>Fixes only</span></div>`;});
+  h+=GB.map((g,k)=>`<div class="gb" style="grid-row:${g[0]+2};grid-column:${g[1]+2}/${g[2]+3};--c:${g[4]};--d:${k}" data-tip="${esc(g[3])}|${esc(g[6])}">${I(g[5])}<span>${esc(g[3])}</span></div>`).join("");
+  $("gantt").innerHTML=h;
+  $("gantt").addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]");if(!t)return hideTip();const [a,b]=t.dataset.tip.split("|");showTip(e,`<b>${esc(a)}</b>${esc(b)}`);});
+  $("gantt").addEventListener("mouseleave",hideTip);
+}
+buildGantt();
+
+const IOS=[1,2,5,10,20,50,100],AND=[1,5,5,20,50,100,100],CHECK=[1,3];
+function drawCurve(){
+  const s=$("curveSvg"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m={l:40,r:16,t:12,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const x=d=>m.l+d/6*iw,y=p=>m.t+ih-(Math.log10(p)/2)*ih;
+  const step=(arr)=>arr.map((p,i)=>i?`H${x(i)}V${y(p)}`:`M${x(0)} ${y(p)}`).join("")+`H${x(6)+iw*0.0}`;
+  let g="";[1,5,20,50,100].forEach(p=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(p)}" y2="${y(p)}" style="stroke:var(--line)"/><text x="${m.l-8}" y="${y(p)+4}" text-anchor="end" style="fill:var(--mute);font-size:11px">${p}%</text>`;});
+  DAYS.forEach((d,i)=>{if(W<420&&i%2)return;g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" style="fill:var(--mute);font-size:11px">Day ${i+1}</text>`;});
+  g+=`<path d="${step(IOS)}" style="fill:none;stroke:var(--mute);stroke-width:2.5;stroke-dasharray:6 5"/>`;
+  g+=`<path d="${step(AND)}" style="fill:none;stroke:var(--ok);stroke-width:3"/>`;
+  AND.forEach((p,i)=>{g+=`<circle cx="${x(i)}" cy="${y(p)}" r="${CHECK.includes(i)?6:4}" style="fill:${CHECK.includes(i)?"var(--red)":"var(--ok)"};stroke:var(--surface);stroke-width:2"/>`;});
+  g+=`<line id="cx" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" style="stroke:var(--line2);stroke-width:1.5;opacity:0"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="cHit"/>`;
+  g+=`<text x="${W-m.r}" y="${m.t+ih-6}" text-anchor="end" style="fill:var(--mute);font-size:11px">log scale</text>`;
+  s.innerHTML=g;
+  const hit=s.querySelector("#cHit"),cx=s.querySelector("#cx");
+  hit.addEventListener("mousemove",e=>{const r=s.getBoundingClientRect();const d=Math.max(0,Math.min(6,Math.round((e.clientX-r.left-m.l)/iw*6)));cx.setAttribute("x1",x(d));cx.setAttribute("x2",x(d));cx.style.opacity=1;showTip(e,`<b>Day ${d+1}</b>iOS ${IOS[d]}% · Android ${AND[d]}%${CHECK.includes(d)?"<br>Guardrail check: hold or halt":""}`);});
+  hit.addEventListener("mouseleave",()=>{cx.style.opacity=0;hideTip();});
+}
+const RINGS=[
+ {n:"Ring 0 · Staff and fleet team",c:"var(--violet)",r:26,aud:"About 50 staff and ops accounts",gate:"Two days with no unlock or payment errors",kill:"Any failed unlock on a real car"},
+ {n:"Ring 1 · 1–5% in one area",c:"var(--blue)",r:48,aud:"One neighbourhood or one car model",gate:"Unlock success within 0.2 pt of control for 48 hours",kill:"Unlock success drops 0.5 pt, or crash-free below 99.5%"},
+ {n:"Ring 2 · 20–50% A/B test",c:"var(--amber)",r:70,aud:"Random members against a holdout",gate:"North Star driver moves as predicted, with significance",kill:"Frictionless trips fall versus the holdout"},
+ {n:"Ring 3 · Everyone",c:"var(--ok)",r:92,aud:"All members",gate:"Two weeks stable",kill:"Same alerts as any release; then delete the flag"}];
+let ringSel=1;
+function drawRings(){
+  $("ringSvg").innerHTML=[...RINGS].reverse().map((r,k)=>{const i=RINGS.length-1-k;return `<circle class="r${i===ringSel?" on":""}" data-i="${i}" cx="100" cy="100" r="${r.r}" style="--c:${r.c}"/>`;}).join("")+RINGS.map((r,i)=>`<text x="${i?100-r.r+11:100}" y="104" text-anchor="middle">${i}</text>`).join("");
+  if(!$("ringDet").children.length){
+    $("ringDet").innerHTML=RINGS.map((r,i)=>`<div class="rdi" data-i="${i}"><span class="own" style="--c:${r.c}">${I("flag")}Ring ${i}</span><h4 style="margin-top:8px">${esc(r.n.replace(/^Ring \d · /,""))}</h4><div class="kv2"><div>${I("users")}<span><b>Who:</b> ${esc(r.aud)}</span></div><div style="color:var(--ok)">${I("check-circle")}<span style="color:var(--ink)"><b>Promote when:</b> ${esc(r.gate)}</span></div><div style="color:var(--red)">${I("octagon")}<span style="color:var(--ink)"><b>Kill switch:</b> ${esc(r.kill)}</span></div></div></div>`).join("");}
+  $("ringDet").querySelectorAll(".rdi").forEach(d=>d.classList.toggle("on",+d.dataset.i===ringSel));
+}
+$("ringSvg").addEventListener("click",e=>{const c=e.target.closest("circle");if(c){ringSel=+c.dataset.i;drawRings();}});
+$("ringNext").addEventListener("click",()=>{ringSel=(ringSel+1)%RINGS.length;drawRings();});
+drawRings();
+
+/* ===== Region outage drill ===== */
+const TIERS=[
+ {t:"Tier 1",svc:"Identity, booking, unlock, payments",ic:"unlock",c:"var(--red)",rto:"15 min",rpo:"≈ 0",got:"9 min",frac:9/15,std:"Warm standby",rtoM:15,rpoM:0.05},
+ {t:"Tier 2",svc:"Support tools, Operator app",ic:"headset",c:"var(--amber)",rto:"4 h",rpo:"15 min",got:"2.5 h",frac:2.5/4,std:"Restore from backup",rtoM:240,rpoM:15},
+ {t:"Tier 3",svc:"Analytics and reports",ic:"chart",c:"var(--mute)",rto:"24 h",rpo:"24 h",got:"10 h",frac:10/24,std:"Restore later",rtoM:1440,rpoM:1440}];
+function svcHTML(side,state){return TIERS.map(t=>`<div class="svc"><span class="l">${I(t.ic)}<span><b style="font-weight:600">${t.t}</b> · ${esc(t.svc)}</span></span><span class="pill" style="${side==="A"?(state==="down"?"color:var(--red)":"color:var(--ok)"):(state==="live"&&t.t==="Tier 1"?"color:var(--ok)":"")}">${side==="A"?(state==="down"?"Down":"Serving"):(state==="live"?(t.t==="Tier 1"?"Serving":"Restoring"):t.std)}</span></div>`).join("");}
+function drawTraffic(toB){const s=$("trafficSvg"),W=s.clientWidth,H=s.clientHeight;if(!W)return;const sx=W/2,ax=W*0.22,bx=W*0.78;
+  s.innerHTML=`<path class="${toB?"":"flow"}" d="M${sx} 0 C ${sx} ${H*0.6}, ${ax} ${H*0.4}, ${ax} ${H}" style="stroke:var(--ok);opacity:${toB?0.12:1}"/><path class="${toB?"flow":""}" d="M${sx} 0 C ${sx} ${H*0.6}, ${bx} ${H*0.4}, ${bx} ${H}" style="stroke:${toB?"var(--ok)":"var(--line2)"};opacity:${toB?1:0.6}"/>`;}
+let drState="idle",drTimer;
+function renderDR(){
+  $("svcA").innerHTML=svcHTML("A",drState==="idle"?"up":"down");$("svcB").innerHTML=svcHTML("B",drState==="live"?"live":"idle");
+  $("regA").classList.toggle("down",drState!=="idle");$("regB").classList.toggle("live",drState==="live");
+  $("regBsub").textContent=drState==="live"?"now serving Tier 1 traffic":"warm standby for Tier 1";
+  drawTraffic(drState==="live");
+  $("recRows").innerHTML=TIERS.map(t=>`<div class="recrow" style="--c:${t.c}"><span style="display:flex;align-items:center;gap:8px"><span class="odot"></span><b style="font-weight:600">${t.t}</b> <span class="note">RTO ${t.rto}</span></span><div class="rtrk"><i style="width:${drState==="live"?(t.frac*80).toFixed(0):0}%"></i><span class="goal" style="left:80%" title="RTO target"></span></div><em>${drState==="live"?"back in "+t.got:"–"}</em></div>`).join("");
+}
+$("drill").addEventListener("click",()=>{if(drState!=="idle")return;drState="failing";renderDR();$("drMsg").textContent="Primary region unreachable. Health checks fail; DNS fails over…";clearTimeout(drTimer);drTimer=setTimeout(()=>{drState="live";renderDR();$("drMsg").textContent="Tier 1 back in 9 min (target 15). Cars unlocked offline the whole time.";},1400);});
+$("drReset").addEventListener("click",()=>{clearTimeout(drTimer);drState="idle";renderDR();$("drMsg").textContent="Standby is idle. Tier 1 data replicates continuously.";});
+let tierSel=0;
+$("tierSeg").innerHTML=TIERS.map((t,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${t.t}</button>`).join("");
+$("tierSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tierSel=+b.dataset.i;$("tierSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawRT();});
+function drawRT(){const s=$("rtSvg"),W=s.clientWidth,H=s.clientHeight;if(!W)return;const t=TIERS[tierSel];
+  const fx=W*0.42,y=H*0.55,span=Math.max(t.rtoM,t.rpoM)*1.25;const L=fx-28,R=W-fx-10;
+  const rpoW=Math.max(4,t.rpoM/span*L*1.6>L?L:t.rpoM/span*L*1.6),rtoW=Math.min(R,t.rtoM/span*R*1.25);
+  s.innerHTML=`<line x1="8" x2="${W-8}" y1="${y}" y2="${y}" style="stroke:var(--line2);stroke-width:2"/>
+  <rect x="${fx-rpoW}" y="${y-22}" width="${rpoW}" height="44" rx="8" style="fill:color-mix(in srgb,var(--amber) 22%,transparent);stroke:var(--amber)"/>
+  <rect x="${fx}" y="${y-22}" width="${rtoW}" height="44" rx="8" style="fill:color-mix(in srgb,var(--red) 16%,transparent);stroke:var(--red)"/>
+  <line x1="${fx}" x2="${fx}" y1="14" y2="${H-8}" style="stroke:var(--red);stroke-width:2.5"/>
+  <text x="${fx}" y="11" text-anchor="middle" style="fill:var(--red);font-size:12px;font-weight:600">Region fails</text>
+  <text x="${rpoW<60?fx-8:fx-rpoW/2}" y="${y+40}" text-anchor="${rpoW<60?"end":"middle"}" style="fill:var(--amber);font-size:12px;font-weight:600">RPO ${esc(t.rpo)}</text>
+  <text x="${rtoW<60?fx+8:fx+rtoW/2}" y="${y+40}" text-anchor="${rtoW<60?"start":"middle"}" style="fill:var(--red);font-size:12px;font-weight:600">RTO ${esc(t.rto)}</text>
+  <text x="${Math.max(8,fx-rpoW-6)}" y="${y-30}" text-anchor="${fx-rpoW-6<60?"start":"end"}" style="fill:var(--mute);font-size:11.5px">last safe copy</text>
+  <text x="${Math.min(W-8,fx+rtoW+6)}" y="${y-30}" text-anchor="end" style="fill:var(--mute);font-size:11.5px">service restored</text>`;}
+
+/* ===== RICE ===== */
+const RI=[
+ {n:"Fix login and verification loop",own:"m",r:40000,i:2,c:80,e:2},
+ {n:"ZipZap promo campaign",own:"p",r:20000,i:1,c:50,e:1},
+ {n:"Offline unlock credential",own:"s",r:15000,i:3,c:70,e:4},
+ {n:"Smarter search ranking",own:"p",r:60000,i:.5,c:70,e:3},
+ {n:"Itemised damage-claim timeline",own:"o",r:3000,i:2,c:60,e:2}];
+const DRV={p:"Search to booking",m:"Flows completed",s:"Unlock success",o:"No contact or dispute"};
+const rs=x=>x.e>0?x.r*x.i*(x.c/100)/x.e:0;
+let riceHL=-1;
+const val=x=>x.r*x.i*(x.c/100);
+function drawBub(){const s=$("bubSvg"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m={l:52,r:16,t:16,b:48},iw=W-m.l-m.r,ih=H-m.t-m.b;const ex=5,my=Math.max(...RI.map(val))*1.12;
+  const X=e=>m.l+Math.min(e,ex)/ex*iw,Y=v=>m.t+ih-v/my*ih,R=c=>7+c/100*16;
+  const ty=my*0.4,tx=2.5;const qx=X(tx),qy=Y(ty);
+  const Q=[[m.l,m.t,qx-m.l,qy-m.t,"Quick wins","var(--ok)",m.l+10,m.t+18,"start"],[qx,m.t,W-m.r-qx,qy-m.t,"Big bets","var(--blue)",W-m.r-10,m.t+18,"end"],[m.l,qy,qx-m.l,m.t+ih-qy,"Fill-ins","var(--mute)",m.l+10,m.t+ih-10,"start"],[qx,qy,W-m.r-qx,m.t+ih-qy,"Time sinks","var(--red)",W-m.r-10,m.t+ih-10,"end"]];
+  let g=Q.map(q=>`<rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" style="fill:color-mix(in srgb,${q[5]} ${q[4]==="Quick wins"?10:5}%,transparent)"/><text x="${q[6]}" y="${q[7]}" text-anchor="${q[8]}" style="fill:${q[5]};font-size:12px;font-weight:600">${q[4]}</text>`).join("");
+  g+=`<line x1="${qx}" x2="${qx}" y1="${m.t}" y2="${m.t+ih}" style="stroke:var(--line2);stroke-dasharray:4 4"/><line x1="${m.l}" x2="${W-m.r}" y1="${qy}" y2="${qy}" style="stroke:var(--line2);stroke-dasharray:4 4"/>`;
+  [0,1,2,3,4,5].forEach(e=>{g+=`<text x="${X(e)}" y="${H-26}" text-anchor="middle" style="fill:var(--mute);font-size:11px">${e}</text>`;});
+  g+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle" style="fill:var(--mute);font-size:11px">Effort (person-months) →</text>`;
+  [0,.5,1].forEach(k=>{const v=my*k/1.12;g+=`<text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" style="fill:var(--mute);font-size:11px">${v>=1000?Math.round(v/1000)+"k":Math.round(v)}</text>`;});
+  g+=`<text transform="translate(12 ${m.t+ih/2}) rotate(-90)" text-anchor="middle" style="fill:var(--mute);font-size:11px">Value: reach × impact × confidence →</text>`;
+  const placed=[];let circ="",labs="";
+  RI.map((x,k)=>({x,k,cx:X(x.e),cy:Y(val(x)),r:R(x.c)})).sort((a,b)=>b.r-a.r).forEach(({x,k,cx,cy,r})=>{const c=OWN[x.own].c;const on=riceHL===k;
+    circ+=`<circle class="bb" data-k="${k}" cx="${cx}" cy="${cy}" r="${r}" style="fill:color-mix(in srgb,${c} ${on?50:28}%,transparent);stroke:${c};stroke-width:${on?3:1.5};opacity:${riceHL<0||on?1:.35}"/>`;
+    const txt=x.n.split(" ").slice(0,2).join(" "),tw=txt.length*6.8;
+    const cands=[[cx+r+6,cy+4,"start"],[cx-r-6,cy+4,"end"],[cx,cy-r-8,"middle"],[cx,cy+r+16,"middle"]];
+    let best=cands[0];for(const cd of cands){const x0=cd[2]==="start"?cd[0]:cd[2]==="end"?cd[0]-tw:cd[0]-tw/2;const box=[x0,cd[1]-11,x0+tw,cd[1]+3];if(box[0]<m.l||box[2]>W-2)continue;if(!placed.some(b=>!(box[2]<b[0]||box[0]>b[2]||box[3]<b[1]||box[1]>b[3]))){best=cd;placed.push(box);break;}}
+    labs+=`<text x="${best[0]}" y="${best[1]}" text-anchor="${best[2]}" style="fill:var(--ink);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:4;stroke-linejoin:round;opacity:${riceHL<0||on?1:.35}">${esc(txt)}</text>`;});
+  s.innerHTML=g+circ+labs;
+}
+function drawRice(){const ord=RI.map((x,k)=>({x,k,s:rs(x)})).sort((a,b)=>b.s-a.s);const mx=ord[0].s||1;
+  $("riceList").innerHTML=ord.map((o,pos)=>{const c=OWN[o.x.own].c;return `<div class="ri${riceHL===o.k?" hl":""}" data-k="${o.k}" style="--c:${c}"><div class="rt"><span class="rn"><span class="rk">${pos+1}</span>${esc(o.x.n)}</span><span class="rs">${fmt(o.s)}</span></div><div class="rtrk2"><i style="--w:${(o.s/mx*100).toFixed(0)}%"></i></div><span class="own" style="--c:${c}">${I("compass")}Moves: ${esc(DRV[o.x.own])}</span><div class="in4" style="margin-top:10px">${[["r","Reach",1000],["i","Impact",.25],["c","Conf. %",5],["e","Effort",.5]].map(f=>`<label>${f[1]}<input type="number" min="0" step="${f[2]}" data-k="${o.k}" data-f="${f[0]}" value="${o.x[f[0]]}"></label>`).join("")}</div></div>`;}).join("");
+  drawBub();}
+$("riceList").addEventListener("change",e=>{const t=e.target;if(!t.dataset.f)return;const v=parseFloat(t.value);if(isNaN(v)||v<0){t.value=RI[+t.dataset.k][t.dataset.f];return;}RI[+t.dataset.k][t.dataset.f]=v;drawRice();});
+$("riceList").addEventListener("mouseover",e=>{const r=e.target.closest(".ri");const k=r?+r.dataset.k:-1;if(k!==riceHL){riceHL=k;document.querySelectorAll(".ri").forEach(x=>x.classList.toggle("hl",+x.dataset.k===k));drawBub();}});
+$("riceList").addEventListener("mouseleave",()=>{riceHL=-1;document.querySelectorAll(".ri").forEach(x=>x.classList.remove("hl"));drawBub();});
+$("bubSvg").addEventListener("mousemove",e=>{const c=e.target.closest("circle.bb");if(!c){hideTip();if(riceHL!==-1){riceHL=-1;document.querySelectorAll(".ri").forEach(x=>x.classList.remove("hl"));drawBub();}return;}const k=+c.dataset.k,x=RI[k];showTip(e,`<b>${esc(x.n)}</b>Value ${fmt(val(x))} (reach ${fmt(x.r)} × impact ${x.i} × ${x.c}% confidence)<br>Effort ${x.e} person-months · RICE ${fmt(rs(x))}`);if(riceHL!==k){riceHL=k;document.querySelectorAll(".ri").forEach(r=>r.classList.toggle("hl",+r.dataset.k===k));drawBub();}});
+$("bubSvg").addEventListener("mouseleave",hideTip);
+drawRice();
+
+const O3=[["Ship as asked","rocket",9,3,8],["Delay 2 weeks, fix first","clock",3,9,6],["10% behind a flag, harden in parallel","flag",7,8,5]];
+function drawO3(){const w=[+$("wS").value,+$("wR").value,+$("wC").value],tot=w.reduce((a,b)=>a+b,0)||1;const sc=O3.map(o=>Math.round((o[2]*w[0]+o[3]*w[1]+o[4]*w[2])/tot*10));const best=sc.indexOf(Math.max(...sc));
+  $("opts3").innerHTML=O3.map((o,i)=>`<div class="o3${i===best?" win":""}"><div class="h"><span style="display:flex;gap:8px;align-items:center">${I(o[1])}${esc(o[0])}</span></div><div class="scrow"><span class="sc">${sc[i]}</span><span class="pill ok pick"${i===best?"":" aria-hidden=\"true\""}>${I("check")}Recommended</span></div><div class="mini"><span>Speed<i style="--w:${o[2]*10}%;--c:var(--blue)"></i></span><span>Safety<i style="--w:${o[3]*10}%;--c:var(--ok)"></i></span><span>Cost<i style="--w:${o[4]*10}%;--c:var(--amber)"></i></span></div></div>`).join("");}
+["wS","wR","wC"].forEach(id=>$(id).addEventListener("input",drawO3));drawO3();
+
+/* draw-on-resize for svgs */
+const redraw=()=>{drawCurve();renderDR();drawRT();drawBub();};
+const ro=new ResizeObserver(redraw);["curveSvg","trafficSvg","rtSvg","bubSvg"].forEach(id=>ro.observe($(id)));
+tabs.forEach(t=>t.addEventListener("click",()=>requestAnimationFrame(redraw)));
+renderDR();drawRT();
+}
+show(location.hash.slice(1)||"northstar");
 }
 </script>
 </body>

@@ -6,10 +6,14 @@ Live at **https://projects.tanmoybh.com/engineering-strategy/** (passphrase prot
 
 | Tab | What it shows |
 | --- | --- |
+| One number | One North Star (frictionless trips per 1,000 searches) as a funnel, with the driver each team owns, the lever worth the most and how DORA metrics feed it |
 | Trip health | Success vs target for each step of a trip, and failed unlocks by cause |
 | What users report | Six friction points from public app reviews and press, each with a hypothesis, a metric and a first move |
 | Review sentiment | Sentiment of the latest 500 public reviews from each of the App Store and Google Play, with Combined, iOS and Android views and a side-by-side comparison: star distribution, half-year trend, sentiment by theme and what recent reviews complain about |
 | Guarded release | A staged rollout that halts itself when unlock success drops past the guardrail |
+| Release playbook | A Monday-to-Friday release week for iOS, Android, shared KMP code and backend; store rollout curves; feature rings with promote and kill rules |
+| Region outage drill | Service tiers with RTO and RPO, and a simulated primary AWS region outage failing over to a standby region |
+| Trade-offs and RICE | An impact–effort matrix, a RICE-ranked list tied to North Star drivers, and a speed, safety and cost canvas |
 | AI copilot | An incident draft scored by an LLM judge and approved by a person |
 | How I'd measure | The numbers each change is tied to |
 
