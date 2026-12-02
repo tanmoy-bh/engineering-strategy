@@ -409,7 +409,14 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 .dm .a,.dm .z{padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2)}
 .dm .a{display:flex;align-items:center;gap:8px}
 .dm .a .i{color:var(--violet);width:16px;height:16px}
-.dm .z{display:flex;align-items:center;gap:8px;border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.dm .z{display:flex;align-items:center;gap:8px;border-color:var(--line2)}
+.dm .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dm .tx small{font-size:11.5px;color:var(--mute);display:block;line-height:1.45}
+.dm .a .tx small{font:600 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.dm .z b{font-weight:600}
+.dm .dots{display:inline-flex;gap:3px;margin-right:6px;vertical-align:1px}
+@media(max-width:720px){.dora-map{gap:14px}.dm{grid-template-columns:minmax(0,1fr);gap:2px}.dm svg{justify-self:center;transform:rotate(90deg);width:22px;margin:4px 0}}
+.dm .dots .odot{width:8px;height:8px}
 .dm svg{width:34px;height:14px;overflow:visible}
 .dm svg path{stroke:var(--violet);stroke-width:2;fill:none;stroke-dasharray:4 4}
 .dm svg polygon{fill:var(--violet)}
@@ -675,7 +682,7 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
     </div>
     <div class="nshero">
       <div class="card star">
-        <div class="k"><span class="ico"><svg class="i"><use href="#i-compass"/></svg></span>North Star · per 1,000 searches</div>
+        <div class="k"><span class="ico"><svg class="i"><use href="#i-compass"/></svg></span>North Star · per 10,000 searches</div>
         <div class="n" id="nsN">0</div>
         <div class="u">frictionless trips: booked, unlocked and completed with no support contact or disputed charge</div>
         <span class="pill" id="nsD">at today's sample rates</span>
@@ -686,22 +693,23 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
       </div>
     </div>
     <div class="card funnel fn" id="fn">
-      <div class="fn-head"><span>Funnel per 1,000 searches</span><span></span><span>Owner and their own metric</span></div>
+      <div class="fn-head"><span>Funnel per 10,000 searches</span><span></span><span>Owner and their own metric</span></div>
       <div id="fnRows"></div>
     </div>
     <div class="nsgrid">
       <div class="card pad sens">
-        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-zap"/></svg></span><div><h3>Which lever is worth the most?</h3><div class="note">Extra frictionless trips per 1,000 searches from +1 point on each driver</div></div></div>
+        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-zap"/></svg></span><div><h3>Which lever is worth the most?</h3><div class="note">Extra frictionless trips per 10,000 searches from +1 point on each driver</div></div></div>
         <div id="sens"></div>
         <p class="note" style="margin:4px 0 0">Points are not equally cheap. This is where RICE comes in.</p>
       </div>
       <div class="card pad">
-        <div class="ttl"><span class="ico"><svg class="i" style="color:var(--violet)"><use href="#i-branch"/></svg></span><div><h3>How engineering's DORA metrics feed it</h3><div class="note">Delivery health shows up in the drivers, not in a separate report</div></div></div>
+        <div class="ttl"><span class="ico"><svg class="i" style="color:var(--violet)"><use href="#i-branch"/></svg></span><div><h3>Where engineering's DORA metrics show up</h3><div class="note">Speed sets how fast any driver can improve. Stability sets how much a bad release takes away.</div></div></div>
         <div class="dora-map" id="dmap"></div>
+        <p class="note" style="margin:12px 0 0">Neither moves the number on its own: a team still has to ship the right bet. Reliability targets (SLOs) are not a DORA metric; unlock success is SRE's SLO, so it is a driver above, not a feeder.</p>
       </div>
     </div>
     <div class="card pad" style="margin-top:18px">
-      <div class="ttl"><span class="ico"><svg class="i"><use href="#i-book"/></svg></span><div><h3>How to read this</h3><div class="note">Shown per 1,000 searches so no figure claims to be GetGo's real volume. The rates are illustrative: plug in real numbers and the tree works the same way.</div></div></div>
+      <div class="ttl"><span class="ico"><svg class="i"><use href="#i-book"/></svg></span><div><h3>How to read this</h3><div class="note">Shown per 10,000 searches so no figure claims to be GetGo's real volume. The rates are illustrative: plug in real numbers and the tree works the same way.</div></div></div>
       <div class="metrics" id="defs"></div>
     </div>
   </section>
@@ -1149,13 +1157,14 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 /* ===== One number ===== */
 const OWN={d:{n:"Demand",c:"var(--mute)",ic:"search"},p:{n:"Product",c:"var(--own-p)",ic:"users"},m:{n:"Mobile EM",c:"var(--own-m)",ic:"phone"},s:{n:"SRE",c:"var(--own-s)",ic:"server"},o:{n:"Ops and support",c:"var(--own-o)",ic:"headset"}};
 const ST=[
- {nm:"Searches",ic:"search",own:"d",base:1000,metric:"Every 1,000 searches in the app; fleet availability and marketing drive volume",fixed:true},
+ {nm:"Searches",ic:"search",own:"d",base:10000,metric:"Every 10,000 searches in the app; fleet availability and marketing drive volume",fixed:true},
  {nm:"Booked",ic:"calendar",own:"p",v:30,min:20,max:40,step:1,metric:"Search-to-booking conversion; RICE-ranked bets",short:"book"},
  {nm:"Flows completed",ic:"phone",own:"m",v:96,min:90,max:99.5,step:.5,metric:"Login, verification, photo and payment steps; crash-free sessions",short:"flows"},
  {nm:"Unlocked",ic:"unlock",own:"s",v:98.1,min:95,max:99.9,step:.1,metric:"Unlock success SLO and its error budget",short:"unlock"},
  {nm:"Frictionless trips",ic:"check-circle",own:"o",v:92,min:85,max:99,step:.5,metric:"No support contact or disputed charge; car condition",short:"smooth"}];
-const BASE=ST.slice(1).reduce((a,s)=>a*s.v/100,ST[0].base);
-const counts=()=>{const c=[ST[0].base];for(let i=1;i<ST.length;i++)c.push(c[i-1]*ST[i].v/100);return c;};
+/* whole people at every step: each stage keeps a rounded share of the one before */
+const counts=()=>{const c=[ST[0].base];for(let i=1;i<ST.length;i++)c.push(Math.round(c[i-1]*ST[i].v/100));return c;};
+const BASE=counts()[ST.length-1];
 let shownN=0,anim;
 function countTo(t){cancelAnimationFrame(anim);const s=shownN,st=performance.now();const step=now=>{const k=Math.min(1,(now-st)/450),e=1-(1-k)**3;shownN=s+(t-s)*e;$("nsN").textContent=fmt(shownN);if(k<1)anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}
 function buildNS(){
@@ -1166,8 +1175,10 @@ function buildNS(){
       <div class="fn-link"><svg viewBox="0 0 46 54" preserveAspectRatio="none"><path d="M2 27 H44"/><circle cx="44" cy="27" r="3" style="fill:var(--c)"/></svg></div>
       <div class="fn-card${s.fixed?" root":""}"><span class="ico">${I(o.ic)}</span><div class="t">${esc(s.nm)} <span class="own" style="--c:${o.c}">${esc(o.n)}</span></div><div class="m">${esc(s.metric)}</div><div class="val" id="val${i}"></div>${s.fixed?"":`<input type="range" id="sl${i}" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" aria-label="${esc(s.nm)} rate">`}</div>
     </div>`;}).join("");
-  const dm=[["zap","Deployment frequency and lead time","p","Search to booking","faster experiments"],["octagon","Change failure and rework rate","m","Flows completed","fewer broken releases"],["replay","Failed deployment recovery time","s","Unlock success","shorter outages"],["shield","Journey SLOs reaching members","o","No contact or dispute","fewer support calls"]];
-  $("dmap").innerHTML=dm.map(d=>`<div class="dm" style="--c:${OWN[d[2]].c}"><span class="a">${I(d[0])}${esc(d[1])}</span><svg viewBox="0 0 34 14"><path d="M0 7H28"/><polygon points="28,2 34,7 28,12"/></svg><span class="z"><span class="odot"></span>${esc(d[3])}</span></div>`).join("");
+  const dm=[["zap","Speed","Deployment frequency and lead time",["p","m","s","o"],"More bets shipped and tested","Every driver improves faster"],
+   ["octagon","Stability","Change failure and rework rate",["m","s"],"How often a release dents a driver","Mostly Flows completed and Unlocked"],
+   ["replay","Stability","Failed deployment recovery time",["m","s"],"How long the dent lasts","Trips lost grow with every hour"]];
+  $("dmap").innerHTML=dm.map(d=>`<div class="dm"><span class="a">${I(d[0])}<span class="tx"><small>${esc(d[1])}</small>${esc(d[2])}</span></span><svg viewBox="0 0 34 14"><path d="M0 7H28"/><polygon points="28,2 34,7 28,12"/></svg><span class="z" style="--c:${OWN[d[3][0]].c}"><span class="tx"><b>${esc(d[4])}</b><small><span class="dots">${d[3].map(k=>`<span class="odot" style="--c:${OWN[k].c}" title="${esc(OWN[k].n)}"></span>`).join("")}</span>${esc(d[5])}</small></span></span></div>`).join("");
   ST.forEach((s,i)=>{if(!s.fixed)$("sl"+i).addEventListener("input",e=>{s.v=+e.target.value;updNS();});});
   const fn=$("fn");
   fn.addEventListener("mouseover",e=>{const r=e.target.closest(".fn-row[data-i]");fn.querySelectorAll(".fn-row").forEach(x=>x.classList.toggle("hl",x===r));fn.classList.toggle("dim",!!r);hlTerm(r?+r.dataset.i:-1);});
@@ -1177,14 +1188,14 @@ function buildNS(){
 function hlTerm(i){document.querySelectorAll("#fx .term").forEach(t=>t.classList.toggle("hl",+t.dataset.i===i));}
 function updNS(){
   const c=counts(),n=c[c.length-1];
-  c.forEach((v,i)=>{const b=document.querySelector(`.fn-row[data-i="${i}"] .b`);b.style.setProperty("--w",Math.max(v/c[0]*100,8)+"%");$("ct"+i).textContent=i?f1(v):fmt(v);$("val"+i).textContent=i?ST[i].v.toFixed(ST[i].step<1?1:0)+"%":fmt(v);
-    if(i){$("drop"+i).textContent=`▾ ${f1(c[i-1]-v)} lost here (${(100-ST[i].v).toFixed(1)}%)`;}});
+  c.forEach((v,i)=>{const b=document.querySelector(`.fn-row[data-i="${i}"] .b`);b.style.setProperty("--w",Math.max(v/c[0]*100,8)+"%");$("ct"+i).textContent=fmt(v);$("val"+i).textContent=i?ST[i].v.toFixed(ST[i].step<1?1:0)+"%":fmt(v);
+    if(i){$("drop"+i).textContent=`▾ ${fmt(c[i-1]-v)} lost here (${(100-ST[i].v).toFixed(1)}%)`;}});
   countTo(n);
-  const d=n-BASE;const p=$("nsD");p.className="pill "+(Math.abs(d)<1?"":d>0?"ok":"red");p.textContent=Math.abs(d)<1?"at today's sample rates":`${d>0?"+":"−"}${Math.abs(d).toFixed(1)} per 1,000 searches vs today`;
+  const d=n-BASE;const p=$("nsD");p.className="pill "+(Math.abs(d)<0.5?"":d>0?"ok":"red");p.textContent=Math.abs(d)<0.5?"at today's sample rates":`${d>0?"+":"−"}${fmt(Math.abs(d))} per 10,000 searches vs today`;
   $("fx").innerHTML=ST.map((s,i)=>{const o=OWN[s.own];const val=i?s.v.toFixed(s.step<1?1:0)+"%":fmt(s.base);return (i?`<span class="op">×</span>`:"")+`<span class="term" data-i="${i}" style="--c:${o.c}"><span class="own" style="--c:${o.c}">${esc(o.n)}</span><b>${val}</b></span>`;}).join("")+`<span class="op">=</span><span class="term" style="--c:var(--violet)"><span class="own" style="--c:var(--violet)">North Star</span><b>${fmt(n)}</b></span>`;
   document.querySelectorAll("#fx .term[data-i]").forEach(t=>{t.addEventListener("mouseenter",()=>{const r=document.querySelector(`.fn-row[data-i="${t.dataset.i}"]`);$("fn").classList.add("dim");r.classList.add("hl");});t.addEventListener("mouseleave",()=>{$("fn").classList.remove("dim");document.querySelectorAll(".fn-row").forEach(x=>x.classList.remove("hl"));});});
   const sens=ST.slice(1).map((s,k)=>{const i=k+1;const up=Math.min(s.v+1,100);return {s,gain:n*(up/s.v)-n};}).sort((a,b)=>b.gain-a.gain);const mx=sens[0].gain||1;
-  $("sens").innerHTML=sens.map(x=>{const o=OWN[x.s.own];return `<div class="row2" style="--c:${o.c}"><span style="display:flex;align-items:center;gap:8px"><span class="odot"></span>${esc(x.s.nm)}</span><div class="trk"><i style="--w:${(x.gain/mx*100).toFixed(0)}%"></i></div><em>+${f1(x.gain)}</em></div>`;}).join("");
+  $("sens").innerHTML=sens.map(x=>{const o=OWN[x.s.own];return `<div class="row2" style="--c:${o.c}"><span style="display:flex;align-items:center;gap:8px"><span class="odot"></span>${esc(x.s.nm)}</span><div class="trk"><i style="--w:${(x.gain/mx*100).toFixed(0)}%"></i></div><em>+${fmt(x.gain)}</em></div>`;}).join("");
 }
 buildNS();
 const DEFS=[["p","users","Booking conversion · 30%","Of every 100 searches, 30 become a booking.","The biggest drop, so a point here is worth the most trips."],
@@ -1341,7 +1352,7 @@ renderDR();drawRT();
 }
 try{history.scrollRestoration="manual"}catch(e){}
 show(location.hash.slice(1)||"northstar");
-if(location.hash){const top0=()=>scrollTo(0,0);requestAnimationFrame(top0);addEventListener("load",()=>setTimeout(top0,0),{once:true});}
+if(location.hash){let moved=false;["wheel","touchstart","keydown"].forEach(t=>addEventListener(t,()=>{moved=true},{once:true,passive:true}));const top0=()=>{if(!moved)scrollTo(0,0)};requestAnimationFrame(top0);addEventListener("load",()=>setTimeout(top0,0),{once:true});}
 }
 </script>
 </body>

@@ -6,7 +6,7 @@ Live at **https://projects.tanmoybh.com/engineering-strategy/** (passphrase prot
 
 | Group | Tab | What it shows |
 | --- | --- | --- |
-| Direction | One number | One North Star (frictionless trips per 1,000 searches) as a funnel, with the driver each team owns, the lever worth the most and how DORA metrics feed it |
+| Direction | One number | One North Star (frictionless trips per 10,000 searches) as a funnel, with the driver each team owns, the lever worth the most, and where DORA speed and stability metrics show up |
 | Direction | Trade-offs and RICE | An impact–effort matrix, a RICE-ranked list tied to North Star drivers, and a speed, safety and cost canvas |
 | Direction | How I'd measure | The numbers each change is tied to |
 | Customer | Trip health | Success vs target for each step of a trip, and failed unlocks by cause |
