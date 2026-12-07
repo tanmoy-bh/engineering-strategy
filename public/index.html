@@ -550,6 +550,194 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 }
 @keyframes dash{to{stroke-dashoffset:-18}}
 @keyframes breathe{50%{stroke-width:5}}
+
+/* ===== growth with marketing ===== */
+:root{--own-d:light-dark(#c026d3,#e879f9)}
+.gstack{display:grid;gap:18px}
+.gsim{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:26px;align-items:start}
+.gctl label{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:6px}
+.gctl label em{font-style:normal;font:600 15px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.gctl input[type=range]{width:100%;accent-color:var(--own-d)}
+.gseg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--surface2);gap:3px;margin:16px 0 12px}
+.gseg button{border:0;background:transparent;font:500 13px Inter,sans-serif;padding:8px 12px;border-radius:9px;color:var(--mute);cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:background .2s,color .2s}
+.gseg button .i{width:15px;height:15px}
+.gseg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px var(--sh)}
+.gseg button[aria-pressed=true][data-v="1"] .i{color:var(--red)}
+.gseg button[aria-pressed=true][data-v="0"] .i{color:var(--ok)}
+.gout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.gk{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
+.gk .h{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.gk .h .i{width:15px;height:15px}
+.gk b{font:600 30px/1 "Inter Tight",sans-serif;display:block;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.gk .dl{font-size:12px;font-weight:600;margin-top:8px;display:block;color:var(--mute)}
+.gk .dl.ok{color:var(--ok)}.gk .dl.red{color:var(--red)}
+.gcmp{display:grid;gap:10px}
+.gcmp .r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em 8.6em;gap:12px;align-items:center;font-size:13px}
+.gcmp .tk{height:14px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.gcmp .tk i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:999px;transition:width .5s var(--ease)}
+.gcmp em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.gcmp .pill{justify-self:start;white-space:nowrap}
+.gverdict{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:13.5px;border:1px solid var(--line);background:var(--surface2);min-height:3.4em}
+.gverdict.red{border-color:color-mix(in srgb,var(--red) 30%,var(--line));background:color-mix(in srgb,var(--red) 7%,var(--surface))}
+.gverdict.ok{border-color:color-mix(in srgb,var(--ok) 30%,var(--line));background:color-mix(in srgb,var(--ok) 7%,var(--surface))}
+
+/* campaign calendar */
+.gcal-wrap{overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.gcal{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr)) 30px repeat(5,minmax(44px,1fr)) 30px repeat(5,minmax(44px,1fr));min-width:760px;row-gap:6px}
+.gcal .wk{font:600 11.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding-bottom:4px;border-bottom:1px solid var(--line)}
+.gcal .wk.launch{color:var(--own-d)}
+.gcal .dy{font-size:12px;color:var(--mute);text-align:center}
+.gcal .we{grid-row:1/5;display:grid;place-items:center;border-radius:8px;background:repeating-linear-gradient(135deg,var(--surface2) 0 6px,transparent 6px 12px);border:1px dashed var(--line)}
+.gcal .we span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.gcal .ln{grid-column:1/-1;height:2px;background:var(--line);border-radius:2px;align-self:center}
+.gdot{justify-self:center;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--c);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s;position:relative;z-index:1}
+.gdot:hover{transform:translateY(-2px) scale(1.05)}
+.gdot[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 10px 22px -10px var(--c)}
+.gdot .i{width:18px;height:18px}
+.gdet{display:grid;margin-top:16px}
+.gdet>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .2s}
+.gdet>div.on{visibility:visible;opacity:1}
+.gdet .box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface2)}
+.gdet .box .ico{grid-row:1/4;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface));border-color:color-mix(in srgb,var(--c) 28%,var(--line))}
+.gdet .box h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gdet .box p{margin:0;font-size:14px}
+.gkey{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mute);margin-left:auto}
+.gkey span{display:inline-flex;align-items:center;gap:6px}
+
+/* lifecycle */
+.glc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.gev{display:grid;gap:8px}
+.gev button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 13.5px Inter,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.gev button:hover{transform:translateX(2px);border-color:var(--line2)}
+.gev button .ico{width:32px;height:32px;color:var(--c)}
+.gev button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.gev button .arr{color:var(--mute);opacity:0;transition:opacity .2s}
+.gev button[aria-pressed=true] .arr{opacity:1;color:var(--c)}
+.glcd{display:grid}
+.glcd>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .2s}
+.glcd>div.on{visibility:visible;opacity:1}
+.gflow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.gflow span.s{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter,sans-serif;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface2)}
+.gflow span.s .i{width:14px;height:14px;color:var(--c)}
+.gflow .a{color:var(--mute)}.gflow .a .i{width:14px;height:14px}
+.gkv{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:10px 14px;font-size:14px}
+.gkv dt{color:var(--mute);font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
+.gkv dd{margin:0}
+.gkv dd.msg{padding:10px 12px;border-radius:12px 12px 12px 4px;background:color-mix(in srgb,var(--c) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 25%,var(--line))}
+
+/* referral loop + brand */
+.gpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.gloop{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.gloop svg{width:100%;height:auto;max-height:320px;overflow:visible}
+.gloop .nd{cursor:pointer}
+.gloop .nd circle.bg{fill:var(--surface);stroke:color-mix(in srgb,var(--c) 50%,var(--line));stroke-width:1.5;transition:fill .2s,stroke-width .2s}
+.gloop .nd use{color:var(--c)}
+.gloop .nd.on circle.bg{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:var(--c);stroke-width:2.5}
+.gloop .nd text{fill:var(--ink);font:600 11.5px Inter,sans-serif}
+.gloop .rim{fill:none;stroke:var(--line2);stroke-width:2;stroke-dasharray:3 7}
+.gloop .runner{fill:var(--own-d)}
+.gloop .ctr{fill:var(--mute);font:500 11.5px Inter,sans-serif}
+.gloop .ctrb{fill:var(--ink);font:600 13px "Inter Tight",sans-serif}
+.glpd{display:grid}
+.glpd>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .2s;font-size:13.5px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2)}
+.glpd>div.on{visibility:visible;opacity:1}
+.glpd b{display:block;margin-bottom:2px}
+.gstars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:18px}
+.gst{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2)}
+.gst .h{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.gst .h .i{color:var(--c)}
+.gst b{font:600 34px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.srow{position:relative;display:inline-block;margin-left:8px;vertical-align:4px}
+.srow .i{width:17px;height:17px;color:var(--line2);fill:currentColor;stroke:none}
+.srow .fill{position:absolute;inset:0 auto 0 0;overflow:hidden;white-space:nowrap;width:0;transition:width .9s var(--ease)}
+.srow .fill .i{color:var(--amber)}
+.gth{display:grid;gap:10px}
+.gth .r{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:13px}
+.gth .tk{height:12px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.gth .tk i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:999px;transform-origin:left}
+.gth em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.gth .tk i{animation:grow .7s var(--ease) both;animation-delay:calc(var(--d,0)*70ms + .15s)}}
+@media(max-width:960px){.gsim,.glc,.gpair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gout{grid-template-columns:minmax(0,1fr)}.gcmp .r{grid-template-columns:minmax(0,1fr) 3.4em;row-gap:4px}.gcmp .r .tk{grid-column:1/-1;grid-row:2}.gcmp .r .pill{grid-column:1/-1}.gkv{grid-template-columns:minmax(0,1fr)}.gkv dt{padding-top:6px}.gth .r{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em}}
+
+/* ===== team and culture ===== */
+.tstack{display:grid;gap:18px}
+.tteams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tteam{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.tteam::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.tteam:hover{transform:translateY(-3px);box-shadow:0 16px 36px -18px var(--sh);border-color:color-mix(in srgb,var(--c) 40%,var(--line))}
+.tteam .ico{color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface));border-color:color-mix(in srgb,var(--c) 28%,var(--line));margin-bottom:12px}
+.tteam b{display:block;font:600 15px "Inter Tight",sans-serif;margin-bottom:6px}
+.tteam .own{margin-bottom:10px}
+.tteam p{font-size:13px;color:var(--mute);margin:0 0 8px}
+.tteam .mix{font-size:12px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px;display:flex;align-items:center;gap:6px}
+.tteam .mix .i{width:14px;height:14px}
+.tladder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start}
+.tlad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px}
+.tlad .hd2{font:600 12px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.tlad .hd2 .i{width:15px;height:15px;color:var(--c)}
+.rung{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 13.5px Inter,sans-serif;text-align:left;cursor:pointer;transition:transform .2s var(--ease),border-color .2s,background .2s,box-shadow .2s;margin-left:var(--o,0)}
+.rung .lv{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:600 12px "Inter Tight",sans-serif;background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--c);flex:none}
+.rung:hover{transform:translateY(-2px);border-color:var(--line2)}
+.rung.pair{border-color:color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 5%,var(--surface))}
+.rung[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 11%,var(--surface));box-shadow:0 10px 22px -14px var(--c)}
+.rung.blank{visibility:hidden}
+.tlad .eq{grid-column:1/-1;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.tld{display:grid}
+.tld>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .2s}
+.tld>div.on{visibility:visible;opacity:1}
+.tld .box{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface2)}
+.tld h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.tld dl{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:9px 14px;margin:0;font-size:14px}
+.tld dt{color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding-top:2px}
+.tld dd{margin:0}
+.tld .ex{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line2);font-size:13px}
+.t90{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.t90 .ph{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);position:relative}
+.t90 .ph .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.t90 .ph b{font:600 22px "Inter Tight",sans-serif;white-space:nowrap}
+.t90 .ph .top{gap:8px}.t90 .ph .top .pill{white-space:nowrap}
+.t90 .ph .goal{font-size:13px;color:var(--mute);margin-bottom:10px}
+.t90 .prog{height:6px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-bottom:12px}
+.t90 .prog i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:999px;transform-origin:left}
+.t90 ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:13.5px}
+.t90 li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start}
+.t90 li .i{width:16px;height:16px;color:var(--c);margin-top:2px}
+.t90m{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.thealth{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.thl{display:grid;gap:8px}
+.thl .r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s,transform .2s var(--ease)}
+.thl .r:hover{border-color:var(--line2);transform:translateX(2px)}
+.thl .r .ico{width:32px;height:32px;grid-row:1/3}
+.thl .r b{font-size:14px;font-weight:600}
+.thl .r .w{font-size:12.5px;color:var(--mute);grid-column:2/4}
+.thl .r .pill{grid-row:1;grid-column:3;font-variant-numeric:tabular-nums}
+.tweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 14px}
+.tweek .d{border-radius:10px;padding:10px 4px;text-align:center;border:1px solid var(--line);background:var(--surface);font-size:12px;cursor:default;transition:transform .2s var(--ease)}
+.tweek .d:hover{transform:translateY(-2px)}
+.tweek .d b{display:block;font:600 13px "Inter Tight",sans-serif;margin-bottom:6px}
+.tweek .d .i{width:18px;height:18px;color:var(--c)}
+.tweek .d span{display:block;margin-top:6px;color:var(--mute);font-size:11px;line-height:1.25}
+.tweek .d.off{background:repeating-linear-gradient(135deg,var(--surface2) 0 6px,transparent 6px 12px);border-style:dashed}
+.tvals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tval{display:block;width:100%;perspective:900px;min-height:214px;cursor:pointer;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit}
+.tval .in{display:block;position:relative;width:100%;height:100%;min-height:214px;transition:transform .55s var(--ease);transform-style:preserve-3d}
+.tval[aria-pressed=true] .in{transform:rotateY(180deg)}
+.tval .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.tval .bk{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 8%,var(--surface));border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.tval .ico{color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface));border-color:color-mix(in srgb,var(--c) 28%,var(--line))}
+.tval b{font:600 15.5px "Inter Tight",sans-serif}
+.tval .s{font-size:13px;color:var(--mute)}
+.tval .hint{margin-top:auto;font-size:11.5px;color:var(--mute);display:flex;align-items:center;gap:5px}
+.tval .hint .i{width:13px;height:13px}
+.tval .lab{font:600 11px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.tval .bk p{font-size:13px;margin:0}
+@media(prefers-reduced-motion:no-preference){.t90 .prog i{animation:grow .9s var(--ease) both;animation-delay:calc(var(--d,0)*120ms + .2s)}.tteam,.tval{animation:up .5s var(--ease) both;animation-delay:calc(var(--d,0)*60ms + .1s)}}
+@media(prefers-reduced-motion:reduce){.tval .in{transition:none}}
+@media(max-width:1320px){.tteams{grid-template-columns:repeat(3,minmax(0,1fr))}.thealth{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1060px){.tteams{grid-template-columns:repeat(3,minmax(0,1fr))}.tvals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:960px){.tladder,.thealth{grid-template-columns:minmax(0,1fr)}.t90{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tteams,.tvals{grid-template-columns:minmax(0,1fr)}.rung{margin-left:0;font-size:12.5px;padding:9px}.tweek{gap:4px}.tweek .d span{display:none}.tld dl{grid-template-columns:minmax(0,1fr)}.tld dt{padding-top:4px}}
 </style>
 </head>
 <body>
@@ -616,6 +804,14 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
   <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 10h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM5 10a7 7 0 0 1 14 0M8 4 6.5 2M16 4l1.5-2M2 11v5M22 11v5M9 7h.01M15 7h.01"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
   <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20M5.8 5.8A7 7 0 0 0 7 20h10a5 5 0 0 0 2.8-.9M22 15.5A5 5 0 0 0 17 10h-1.3A7 7 0 0 0 10 5.2"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7M10.3 21a1.94 1.94 0 0 0 3.4 0M2 2l20 20"/></symbol>
   <symbol id="i-life" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
 
 </svg>
@@ -654,20 +850,27 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
         <button role="tab" data-n="04" id="t-health" aria-controls="health"><svg class="i"><use href="#i-activity"/></svg><span class="tl">Trip health</span></button>
         <button role="tab" data-n="05" id="t-friction" aria-controls="friction"><svg class="i"><use href="#i-msg"/></svg><span class="tl">What users report</span></button>
         <button role="tab" data-n="06" id="t-sentiment" aria-controls="sentiment"><svg class="i"><use href="#i-smile"/></svg><span class="tl">Review sentiment</span></button>
+        <button role="tab" data-n="07" id="t-growth" aria-controls="growth"><svg class="i"><use href="#i-megaphone"/></svg><span class="tl">Growth with marketing</span></button>
       </div>
     </div>
     <div class="grp">
       <p class="gl" id="g-del">Delivery</p>
       <div role="tablist" aria-orientation="vertical" aria-labelledby="g-del">
-        <button role="tab" data-n="07" id="t-release" aria-controls="release"><svg class="i"><use href="#i-shield"/></svg><span class="tl">Guarded release</span></button>
-        <button role="tab" data-n="08" id="t-playbook" aria-controls="playbook"><svg class="i"><use href="#i-rocket"/></svg><span class="tl">Release playbook</span></button>
+        <button role="tab" data-n="08" id="t-release" aria-controls="release"><svg class="i"><use href="#i-shield"/></svg><span class="tl">Guarded release</span></button>
+        <button role="tab" data-n="09" id="t-playbook" aria-controls="playbook"><svg class="i"><use href="#i-rocket"/></svg><span class="tl">Release playbook</span></button>
       </div>
     </div>
     <div class="grp">
       <p class="gl" id="g-ops">Operations</p>
       <div role="tablist" aria-orientation="vertical" aria-labelledby="g-ops">
-        <button role="tab" data-n="09" id="t-dr" aria-controls="dr"><svg class="i"><use href="#i-globe"/></svg><span class="tl">Region outage drill</span></button>
-        <button role="tab" data-n="10" id="t-copilot" aria-controls="copilot"><svg class="i"><use href="#i-sparkles"/></svg><span class="tl">AI copilot</span><span class="badge" id="bdg" hidden>1</span></button>
+        <button role="tab" data-n="10" id="t-dr" aria-controls="dr"><svg class="i"><use href="#i-globe"/></svg><span class="tl">Region outage drill</span></button>
+        <button role="tab" data-n="11" id="t-copilot" aria-controls="copilot"><svg class="i"><use href="#i-sparkles"/></svg><span class="tl">AI copilot</span><span class="badge" id="bdg" hidden>1</span></button>
+      </div>
+    </div>
+    <div class="grp">
+      <p class="gl" id="g-ppl">People</p>
+      <div role="tablist" aria-orientation="vertical" aria-labelledby="g-ppl">
+        <button role="tab" data-n="12" id="t-team" aria-controls="team"><svg class="i"><use href="#i-users"/></svg><span class="tl">Team and culture</span></button>
       </div>
     </div>
   </div>
@@ -678,7 +881,7 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
     <div>
       <div class="eyebrow"><svg class="i"><use href="#i-compass"/></svg>01 · One number</div>
       <h2>Every team moves one number: frictionless trips</h2>
-      <p class="lead">Product, mobile, SRE and ops each own one driver of the same number. Hover a stage to see who owns it; drag a slider to see what it is worth.</p>
+      <p class="lead">Marketing and fleet bring the searches; product, mobile, SRE and ops each own one driver of what happens next. Hover a stage to see who owns it; drag a slider to see what it is worth.</p>
     </div>
     <div class="nshero">
       <div class="card star">
@@ -804,9 +1007,75 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
     </div>
   </section>
 
+  <section id="growth" role="tabpanel" aria-labelledby="t-growth" hidden>
+    <div>
+      <div class="eyebrow"><svg class="i"><use href="#i-megaphone"/></svg>07 · Growth with marketing</div>
+      <h2>Campaigns, lifecycle and referrals run on trips that work</h2>
+      <p class="lead">Marketing brings the searches. Engineering makes sure a campaign never breaks the app, turns trip events into timely messages, and asks for referrals and reviews only after a trip that went well.</p>
+    </div>
+    <div class="gstack">
+      <div class="card pad">
+        <div class="ttl"><span class="ico" style="color:var(--own-d)"><svg class="i"><use href="#i-trend"/></svg></span><div><h3>What a campaign is worth depends on whether the app holds</h3><div class="note">Per 10,000 searches before the campaign, using the One number rates: 30% book, 96% complete flows, 98.1% unlock, 92% smooth</div></div></div>
+        <div class="gsim">
+          <div class="gctl">
+            <label for="gLift">Campaign lifts searches by <em id="gLiftV">+20%</em></label>
+            <input type="range" id="gLift" min="0" max="50" step="5" value="20">
+            <div class="gseg" role="group" aria-label="App under campaign load">
+              <button type="button" data-v="0" aria-pressed="true"><svg class="i"><use href="#i-check-circle"/></svg>App holds under load</button>
+              <button type="button" data-v="1" aria-pressed="false"><svg class="i"><use href="#i-alert"/></svg>App strains under load</button>
+            </div>
+            <p class="note" style="margin:0">Strains means 2 points fewer flows completed and 1 point fewer first-time unlocks while the campaign peaks. Same spend either way.</p>
+          </div>
+          <div>
+            <div class="gout">
+              <div class="gk"><div class="h"><svg class="i"><use href="#i-check-circle"/></svg>Frictionless trips</div><b id="gFr">0</b><span class="dl" id="gFrD"></span></div>
+              <div class="gk"><div class="h"><svg class="i"><use href="#i-unlock"/></svg>Stranded at a car</div><b id="gSt">0</b><span class="dl" id="gStD"></span></div>
+              <div class="gk"><div class="h"><svg class="i"><use href="#i-headset"/></svg>Support contacts</div><b id="gCt">0</b><span class="dl" id="gCtD"></span></div>
+            </div>
+            <div class="gcmp" id="gCmp"></div>
+          </div>
+        </div>
+        <div class="gverdict" id="gVerdict" aria-live="polite"></div>
+      </div>
+
+      <div class="card pad">
+        <div class="ttl" style="flex-wrap:wrap"><span class="ico" style="color:var(--own-d)"><svg class="i"><use href="#i-calendar"/></svg></span><div><h3>Campaign readiness: two weeks out to launch week</h3><div class="note">Working days only. Select a step.</div></div>
+          <div class="gkey"><span><span class="odot" style="--c:var(--own-d)"></span>Marketing</span><span><span class="odot" style="--c:var(--blue)"></span>Engineering</span><span><span class="odot" style="--c:var(--ok)"></span>Together</span></div></div>
+        <div class="gcal-wrap"><div class="gcal" id="gCal"></div></div>
+        <div class="gdet" id="gDet"></div>
+      </div>
+
+      <div class="card pad">
+        <div class="ttl"><span class="ico" style="color:var(--own-d)"><svg class="i"><use href="#i-bell"/></svg></span><div><h3>Lifecycle messages triggered by trip events</h3><div class="note">The app already knows when a trip went well or badly. Marketing gets those events; engineering keeps the guardrails.</div></div></div>
+        <div class="glc">
+          <div class="gev" id="gEv"></div>
+          <div class="glcd" id="gLcd"></div>
+        </div>
+        <p class="note" style="margin:16px 0 0">The same pattern I have used with Segment, Braze and Statsig: events from the product, audiences in the engagement tool, every message tested against a holdout group.</p>
+      </div>
+
+      <div class="gpair">
+        <div class="card pad">
+          <div class="ttl"><span class="ico" style="color:var(--own-d)"><svg class="i"><use href="#i-repeat"/></svg></span><div><h3>The referral loop</h3><div class="note">Members rarely drive alone, so passengers meet the brand. Select a step.</div></div></div>
+          <div class="gloop"><svg id="gLoop" viewBox="0 0 360 300" role="img" aria-label="Referral loop"></svg><div class="glpd" id="gLpd"></div></div>
+        </div>
+        <div class="card pad">
+          <div class="ttl"><span class="ico" style="color:var(--amber)"><svg class="i"><use href="#i-star"/></svg></span><div><h3>Store ratings are the brand's public scoreboard</h3><div class="note"><span class="pill ok" style="margin-right:6px">Real</span>Sample of public App Store and Google Play reviews</div></div></div>
+          <div class="gstars">
+            <div class="gst" style="--c:var(--ios)"><div class="h"><svg class="i"><use href="#i-apple"/></svg>iOS average</div><b>3.8</b><span class="srow" data-v="3.8"></span></div>
+            <div class="gst" style="--c:var(--and)"><div class="h"><svg class="i"><use href="#i-android"/></svg>Android average</div><b>3.2</b><span class="srow" data-v="3.2"></span></div>
+          </div>
+          <div class="note" style="margin-bottom:10px">Recent complaints by theme, App Store reviews since July 2025, coloured by who can fix it</div>
+          <div class="gth" id="gTh"></div>
+          <p class="note" style="margin:14px 0 0">Android trails iOS by 0.6 stars. That is where I would look first, with marketing, and I'd ask for reviews only after a frictionless trip.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="release" role="tabpanel" aria-labelledby="t-release" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-shield"/></svg>07 · Guarded release</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-shield"/></svg>08 · Guarded release</div>
       <h2>Every app release guards unlock success, not just crashes</h2>
       <p class="lead">Version 4.12 rolls out in stages. A stage advances only if unlock success stays within the guardrail. Try it.</p>
     </div>
@@ -828,7 +1097,7 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="playbook" role="tabpanel" aria-labelledby="t-playbook" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-rocket"/></svg>08 · Release playbook</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-rocket"/></svg>09 · Release playbook</div>
       <h2>Ship the binary on a rhythm, release features by switch</h2>
       <p class="lead">One release week for iOS and Android, how each store widens a rollout, and the rings every risky feature passes through. Template cadence, to match the team's.</p>
     </div>
@@ -852,7 +1121,7 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="dr" role="tabpanel" aria-labelledby="t-dr" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-globe"/></svg>09 · Region outage drill</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-globe"/></svg>10 · Region outage drill</div>
       <h2>If the primary AWS region goes down, members can still drive</h2>
       <p class="lead">Services are tiered by how fast they must come back (RTO, Recovery Time Objective) and how much recent data they can lose (RPO, Recovery Point Objective). Run the drill to watch the standby take over.</p>
     </div>
@@ -912,7 +1181,7 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
 
   <section id="copilot" role="tabpanel" aria-labelledby="t-copilot" hidden>
     <div>
-      <div class="eyebrow"><svg class="i"><use href="#i-sparkles"/></svg>10 · AI copilot</div>
+      <div class="eyebrow"><svg class="i"><use href="#i-sparkles"/></svg>11 · AI copilot</div>
       <h2>AI drafts the incident, a person decides</h2>
       <p class="lead">An LLM judge scores every draft first. Nothing reaches customers automatically.</p>
     </div>
@@ -938,9 +1207,62 @@ footer{max-width:1440px;margin:0 auto;padding:8px max(3vw,16px) 36px;font-size:1
       </div>
     </div>
   </section>
+  <section id="team" role="tabpanel" aria-labelledby="t-team" hidden>
+    <div>
+      <div class="eyebrow"><svg class="i"><use href="#i-users"/></svg>12 · Team and culture</div>
+      <h2>Small teams, clear ownership, weekends kept free</h2>
+      <p class="lead">Each team owns one driver of the North Star, people grow on two equal career tracks, and the org is measured on its health as well as its delivery.</p>
+    </div>
+    <div class="tstack">
+      <div class="figs" style="margin:0">
+        <div class="card fg lift" style="--d:0"><div class="top"><span class="ico"><svg class="i"><use href="#i-users"/></svg></span><span class="pill ok">Real</span></div><b>~14</b><span class="l">people across 3 teams today, peak ~21, with one EM reporting to me</span></div>
+        <div class="card fg lift" style="--d:1"><div class="top"><span class="ico"><svg class="i"><use href="#i-user-plus"/></svg></span><span class="pill ok">Real</span></div><b>15+</b><span class="l">engineers hired</span></div>
+        <div class="card fg lift" style="--d:2"><div class="top"><span class="ico"><svg class="i"><use href="#i-sprout"/></svg></span><span class="pill ok">Real</span></div><b>6</b><span class="l">promotions on my teams</span></div>
+        <div class="card fg lift" style="--d:3"><div class="top"><span class="ico"><svg class="i"><use href="#i-life"/></svg></span><span class="pill ok">Real</span></div><b>&lt;5%</b><span class="l">attrition on my teams</span></div>
+      </div>
+      <p class="note" style="margin:-6px 0 0">Real figures from my time at PropertyGuru. Everything below is how I'd work at GetGo.</p>
+
+      <div class="card pad">
+        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-compass"/></svg></span><div><h3>Every team owns one driver of the North Star</h3><div class="note">So every engineer can say which number their work moves. Illustrative split.</div></div></div>
+        <div class="tteams" id="tTeams"></div>
+      </div>
+
+      <div class="card pad">
+        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-layers"/></svg></span><div><h3>A career ladder with two equal tracks</h3><div class="note">Great engineers shouldn't have to become managers to grow. Select a level.</div></div></div>
+        <div class="tladder">
+          <div class="tlad" id="tLad"></div>
+          <div class="tld" id="tLd"></div>
+        </div>
+      </div>
+
+      <div class="card pad">
+        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-grad"/></svg></span><div><h3>A new engineer's first 90 days</h3><div class="note">Productive fast, and close to the cars and the people who run them</div></div></div>
+        <div class="t90" id="t90"></div>
+        <div class="t90m" id="t90m"></div>
+      </div>
+
+      <div class="card pad">
+        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-activity"/></svg></span><div><h3>Team health, reviewed every month next to delivery</h3><div class="note">Targets I'd propose, to agree with the teams and the People team</div></div></div>
+        <div class="thealth">
+          <div class="thl" id="tHl"></div>
+          <div>
+            <div class="note" style="font-weight:600;color:var(--ink)">How weekends stay free</div>
+            <div class="tweek" id="tWeek"></div>
+            <p class="note" style="margin:0">One person is on call each week, compensated, with a handover on Monday. Every out-of-hours page gets a fix ticket, so the same alert doesn't wake anyone twice.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pad">
+        <div class="ttl"><span class="ico"><svg class="i"><use href="#i-flag"/></svg></span><div><h3>GetGo's values as engineering habits</h3><div class="note">Select a card to see the habit and the ritual that keeps it alive</div></div></div>
+        <div class="tvals" id="tVals"></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 </div>
-<footer>Engineering Strategy · a concept by Tanmoy Bhattacharjee · sample data throughout, except the Review sentiment tab, which uses real public reviews</footer>
+<footer>Engineering Strategy · a concept by Tanmoy Bhattacharjee · sample data throughout, except where marked real: public reviews in Review sentiment and Growth with marketing, and my own track record in Team and culture</footer>
 <div class="tip" id="tip" role="tooltip"></div>
 
 <script>
@@ -1155,9 +1477,9 @@ const hideTip=()=>tip.classList.remove("on");
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 /* ===== One number ===== */
-const OWN={d:{n:"Demand",c:"var(--mute)",ic:"search"},p:{n:"Product",c:"var(--own-p)",ic:"users"},m:{n:"Mobile EM",c:"var(--own-m)",ic:"phone"},s:{n:"SRE",c:"var(--own-s)",ic:"server"},o:{n:"Ops and support",c:"var(--own-o)",ic:"headset"}};
+const OWN={d:{n:"Marketing and fleet",c:"var(--own-d)",ic:"megaphone"},p:{n:"Product",c:"var(--own-p)",ic:"users"},m:{n:"Mobile EM",c:"var(--own-m)",ic:"phone"},s:{n:"SRE",c:"var(--own-s)",ic:"server"},o:{n:"Ops and support",c:"var(--own-o)",ic:"headset"}};
 const ST=[
- {nm:"Searches",ic:"search",own:"d",base:10000,metric:"Every 10,000 searches in the app; fleet availability and marketing drive volume",fixed:true},
+ {nm:"Searches",ic:"search",own:"d",base:10000,metric:"Campaigns and referrals (marketing) and cars where members want them (fleet) bring the searches",fixed:true},
  {nm:"Booked",ic:"calendar",own:"p",v:30,min:20,max:40,step:1,metric:"Search-to-booking conversion; RICE-ranked bets",short:"book"},
  {nm:"Flows completed",ic:"phone",own:"m",v:96,min:90,max:99.5,step:.5,metric:"Login, verification, photo and payment steps; crash-free sessions",short:"flows"},
  {nm:"Unlocked",ic:"unlock",own:"s",v:98.1,min:95,max:99.9,step:.1,metric:"Unlock success SLO and its error budget",short:"unlock"},
@@ -1198,7 +1520,8 @@ function updNS(){
   $("sens").innerHTML=sens.map(x=>{const o=OWN[x.s.own];return `<div class="row2" style="--c:${o.c}"><span style="display:flex;align-items:center;gap:8px"><span class="odot"></span>${esc(x.s.nm)}</span><div class="trk"><i style="--w:${(x.gain/mx*100).toFixed(0)}%"></i></div><em>+${fmt(x.gain)}</em></div>`;}).join("");
 }
 buildNS();
-const DEFS=[["p","users","Booking conversion · 30%","Of every 100 searches, 30 become a booking.","The biggest drop, so a point here is worth the most trips."],
+const DEFS=[["d","megaphone","Searches · held at 10,000","Marketing and fleet bring members to the app: campaigns, referrals, and cars where people want them.","A campaign multiplies every stage below it, as long as the app holds under the extra load."],
+ ["p","users","Booking conversion · 30%","Of every 100 searches, 30 become a booking.","The biggest drop, so a point here is worth the most trips."],
  ["m","phone","Flows completed · 96%","Of every 100 bookings, 96 get through login, verification, photos and payment.","App friction; the top complaint in real reviews."],
  ["s","unlock","Unlock success · 98.1%","Of every 100 trips started, 98.1 unlock on the first try.","A failed unlock strands a member at the car."],
  ["o","headset","Smooth after-trip · 92%","Of every 100 trips, 92 need no support contact and have no disputed charge.","Each contact costs money and trust."]];
@@ -1351,6 +1674,164 @@ tabs.forEach(t=>t.addEventListener("click",()=>requestAnimationFrame(redraw)));
 renderDR();drawRT();
 }
 try{history.scrollRestoration="manual"}catch(e){}
+/* ===== Growth with marketing ===== */
+{
+const gfmt=n=>Math.round(n).toLocaleString("en-SG");
+const gf1=n=>(Math.round(n*10)/10).toLocaleString("en-SG",{minimumFractionDigits:1,maximumFractionDigits:1});
+const RT={b:.30,f:.96,u:.981,s:.92};
+let gLift=20,gStrain=false;
+function gcalc(L,st){const S=10000*(1+L/100),f=st?RT.f-.02:RT.f,u=st?RT.u-.01:RT.u;const fl=S*RT.b*f,unl=fl*u,fail=fl-unl;return {S,fr:unl*RT.s,fail,ct:unl*(1-RT.s)+fail};}
+function gdelta(el,v,b,goodUp){const d=Math.round(v)-Math.round(b),pc=b?d/b*100:0;el.className="dl "+(d===0?"":(d>0)===goodUp?"ok":"red");el.textContent=d===0?"same as before the campaign":`${d>0?"+":"−"}${gfmt(Math.abs(d))} (${d>0?"+":"−"}${Math.abs(pc).toFixed(0)}%)`;}
+function drawSim(){
+  const b=gcalc(0,false),h=gcalc(gLift,false),c=gcalc(gLift,gStrain);
+  $("gLiftV").textContent=`+${gLift}%`;
+  $("gFr").textContent=gfmt(c.fr);$("gSt").textContent=gfmt(c.fail);$("gCt").textContent=gfmt(c.ct);
+  gdelta($("gFrD"),c.fr,b.fr,true);gdelta($("gStD"),c.fail,b.fail,false);gdelta($("gCtD"),c.ct,b.ct,false);
+  const rows=[["Before the campaign",b,"var(--mute)"],["Campaign, app holds",h,"var(--ok)"],["Campaign, app strains",gcalc(gLift,true),"var(--red)"]];
+  const mx=Math.max(...rows.map(r=>r[1].fr));
+  $("gCmp").innerHTML=rows.map((r,i)=>`<div class="r"><span style="${i===(gStrain?2:1)?"font-weight:600":""}">${esc(r[0])}</span><div class="tk"><i style="--w:${(r[1].fr/mx*100).toFixed(1)}%;--c:${r[2]}"></i></div><em>${gfmt(r[1].fr)}</em><span class="pill${i===2?" red":""}">${I("unlock")}${gfmt(r[1].fail)} stranded</span></div>`).join("");
+  const s=gcalc(gLift,true),v=$("gVerdict");
+  if(gLift===0){v.className="gverdict";v.innerHTML=`Move the slider to model a campaign.`;return;}
+  const lost=h.fr-s.fr,more=(s.fail/h.fail-1)*100;
+  v.className="gverdict "+(gStrain?"red":"ok");
+  v.innerHTML=gStrain?`<b>Same spend, worse result.</b> ${gfmt(lost)} fewer frictionless trips than if the app had held, and ${more.toFixed(0)}% more members stranded at a car, each one a likely one-star review.`
+    :`<b>Load-tested and flagged.</b> All ${gLift}% extra searches flow through at the same rates: ${gfmt(h.fr-b.fr)} extra frictionless trips per 10,000 searches.`;
+}
+$("gLift").addEventListener("input",e=>{gLift=+e.target.value;drawSim();});
+document.querySelectorAll(".gseg button").forEach(btn=>btn.addEventListener("click",()=>{gStrain=btn.dataset.v==="1";document.querySelectorAll(".gseg button").forEach(x=>x.setAttribute("aria-pressed",x===btn));drawSim();}));
+drawSim();
+
+/* campaign readiness calendar: day index 0-14, Mon-Fri x 3 weeks */
+const GW={m:["Marketing","var(--own-d)"],e:["Engineering","var(--blue)"],t:["Together","var(--ok)"]};
+const GSTEP=[
+ [0,"t","msg","Brief and traffic forecast","Marketing shares dates, channels, offer and expected peak. Engineering confirms capacity and flags any release that clashes."],
+ [2,"e","gauge","Load test at 3× the forecast","Search, booking, unlock and payment paths tested at three times the forecast peak in staging. Weak spots fixed this week, not on launch day."],
+ [4,"t","share","Promo codes and deep links tested","Every link in every channel opens the right screen with the code applied, on both iOS and Android."],
+ [5,"e","flag","Offer behind a flag, with a kill switch","Marketing can pause or change the offer without an app release. Nobody waits for App Store review to fix a promo."],
+ [6,"t","chart","One shared Datadog dashboard","Campaign traffic, bookings, unlock success and payment errors on one screen that both teams watch during launch."],
+ [8,"t","check-circle","Go or no-go, 15 minutes","Guardrails agreed in advance: pause the offer if unlock success falls below 97.5% or payment errors double."],
+ [9,"e","shield","Release freeze on booking and unlock","No risky changes to the booking and unlock paths from here until launch. Fixes only."],
+ [11,"m","megaphone","Launch, Tuesday morning","Launches go out Tuesday to Thursday in working hours, with both teams online. Never on a Friday evening. If the campaign runs over a weekend, the normal on-call rota covers it."],
+ [14,"t","target","Read-out in frictionless trips","What the campaign brought in completed, problem-free trips and store rating, not only sign-ups. Lessons go into the next brief."]];
+const GCOL=i=>i+1+Math.floor(i/5); // skip weekend spacer columns
+function buildCal(){
+  const wk=["2 weeks before","1 week before","Launch week"],DY=["Mon","Tue","Wed","Thu","Fri"];
+  let h="";
+  wk.forEach((w,k)=>{h+=`<div class="wk${k===2?" launch":""}" style="grid-row:1;grid-column:${GCOL(k*5)}/span 5">${w}</div>`;});
+  [5,11].forEach(c=>{h+=`<div class="we" style="grid-column:${c+1}"><span>Sat–Sun off</span></div>`;});
+  for(let i=0;i<15;i++)h+=`<div class="dy" style="grid-row:2;grid-column:${GCOL(i)}">${DY[i%5]}</div>`;
+  h+=`<div class="ln" style="grid-row:3"></div>`;
+  GSTEP.forEach((s,k)=>{h+=`<button type="button" class="gdot" style="grid-row:3;grid-column:${GCOL(s[0])};--c:${GW[s[1]][1]}" data-k="${k}" aria-pressed="false" aria-label="${esc(s[3])}">${I(s[2])}</button>`;});
+  $("gCal").innerHTML=h;
+  $("gDet").innerHTML=GSTEP.map((s,k)=>{const d=s[0];return `<div data-k="${k}"><div class="box" style="--c:${GW[s[1]][1]}"><span class="ico">${I(s[2])}</span><h3>${esc(s[3])}<span class="own" style="--c:${GW[s[1]][1]}">${GW[s[1]][0]}</span><span class="pill">${["2 weeks before","1 week before","Launch week"][Math.floor(d/5)]} · ${["Mon","Tue","Wed","Thu","Fri"][d%5]}</span></h3><p>${esc(s[4])}</p></div></div>`;}).join("");
+  const pick=k=>{document.querySelectorAll("#gCal .gdot").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===k));document.querySelectorAll("#gDet>div").forEach(d=>d.classList.toggle("on",+d.dataset.k===k));};
+  $("gCal").addEventListener("click",e=>{const b=e.target.closest(".gdot");if(b)pick(+b.dataset.k);});
+  pick(5);
+}
+buildCal();
+
+/* lifecycle events */
+const LC=[
+ ["Searched, didn't book","search","var(--own-p)","search_no_booking","Next day, if a car is free near where they searched","“The car near Tampines Hub is free from 7 pm tonight.”","At most once a week. Skipped if they booked in the meantime.","Search-to-booking for nudged members against a holdout group"],
+ ["First trip, no problems","check-circle","var(--ok)","trip_completed, first trip, no support contact","An hour after the car is returned","Tips for the next trip, plus their own invite code.","Only if the trip had no support contact or disputed charge.","Second trip within 30 days"],
+ ["Unlock failed, then worked","unlock","var(--red)","unlock_failed followed by unlock_success","As soon as the trip starts","“Sorry about the wait at the car. We've added a credit to your account.”","Credit capped; once per member per month; logged for SRE as an incident signal.","Rating and repeat bookings after a failure, against members who got no message"],
+ ["Frequent, happy member","star","var(--amber)","third smooth trip in 30 days","On the trip summary screen","The in-app review prompt, asking for a store rating.","Never after a trip with a problem. Apple shows the system prompt at most 3 times a year per person, so each ask counts.","Store rating trend, iOS and Android separately"],
+ ["Gone quiet for 45 days","clock","var(--blue)","no trip in 45 days","Weekday mid-morning","The nearest available car and a reason to come back.","Suppressed if their last trip has an open dispute.","Reactivation against a holdout group"],
+ ["Damage reported","mute","var(--mute)","damage_report_opened","Immediately","No marketing messages at all until the case is closed.","A suppression rule, not a message: nobody gets a promo while they're upset.","Complaints about tone-deaf messages, target zero"]];
+$("gEv").innerHTML=LC.map((x,k)=>`<button type="button" data-k="${k}" style="--c:${x[2]}" aria-pressed="false"><span class="ico">${I(x[1])}</span><span>${esc(x[0])}</span><span class="arr">${I("arrow")}</span></button>`).join("");
+$("gLcd").innerHTML=LC.map((x,k)=>`<div data-k="${k}" style="--c:${x[2]}"><div class="gflow"><span class="s">${I("zap")}Trip event</span><span class="a">${I("arrow")}</span><span class="s">${I("users")}Audience</span><span class="a">${I("arrow")}</span><span class="s">${I("msg")}Message</span><span class="a">${I("arrow")}</span><span class="s">${I("chart")}Holdout test</span></div>
+  <dl class="gkv"><dt>Event</dt><dd><code style="font-size:12.5px">${esc(x[3])}</code></dd><dt>When</dt><dd>${esc(x[4])}</dd><dt>Message</dt><dd class="msg">${esc(x[5])}</dd><dt>Guardrail</dt><dd>${esc(x[6])}</dd><dt>Measured by</dt><dd>${esc(x[7])}</dd></dl></div>`).join("");
+const pickEv=k=>{document.querySelectorAll("#gEv button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===k));document.querySelectorAll("#gLcd>div").forEach(d=>d.classList.toggle("on",+d.dataset.k===k));};
+$("gEv").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickEv(+b.dataset.k);});
+pickEv(2);
+
+/* referral loop */
+const LP=[
+ ["A frictionless trip","check-circle","var(--ok)","Everything else depends on this. A loop built on a bad trip spreads bad word of mouth."],
+ ["Passengers meet GetGo","users","var(--own-p)","Family and friends ride along and see how easy it is. No engineering needed, only a trip that works."],
+ ["Invite, after a good trip","gift","var(--own-d)","Triggered by trip_completed with no support contact. The invite link opens the app with the code already applied."],
+ ["Friend signs up","user-plus","var(--blue)","Fast verification flow; the referral is attributed in the event pipeline so marketing sees which trips produced which sign-ups."],
+ ["Friend's first unlock","unlock","var(--red)","The friend's first unlock has to work first time. The referrer's reputation is on the line too."]];
+function buildLoop(){
+  const cx=180,cy=150,R=110,rm=!matchMedia("(prefers-reduced-motion:no-preference)").matches;
+  const pts=LP.map((p,i)=>{const a=-Math.PI/2+i*2*Math.PI/LP.length;return [cx+R*Math.cos(a),cy+R*Math.sin(a)];});
+  let g=`<circle class="rim" cx="${cx}" cy="${cy}" r="${R}"/>`;
+  g+=rm?"":`<circle class="runner" r="5"><animateMotion dur="7s" repeatCount="indefinite" path="M${cx} ${cy-R} a${R} ${R} 0 1 1 -0.01 0"/></circle>`;
+  g+=`<text class="ctrb" x="${cx}" y="${cy-4}" text-anchor="middle">Ask only after</text><text class="ctrb" x="${cx}" y="${cy+13}" text-anchor="middle">a frictionless trip</text>`;
+  g+=LP.map((p,i)=>{const [x,y]=pts[i];const below=y>cy-10;const ty=below?y+36:y-30;return `<g class="nd" data-k="${i}" style="--c:${p[2]}" tabindex="0" role="button" aria-label="${esc(p[0])}"><circle class="bg" cx="${x}" cy="${y}" r="22"/><svg x="${x-10}" y="${y-10}" width="20" height="20" viewBox="0 0 24 24" class="i" style="width:20px;height:20px"><use href="#i-${p[1]}"/></svg><text x="${x}" y="${ty}" text-anchor="middle">${esc(p[0])}</text></g>`;}).join("");
+  $("gLoop").innerHTML=g;
+  $("gLpd").innerHTML=LP.map((p,i)=>`<div data-k="${i}"><b>${i+1}. ${esc(p[0])}</b>${esc(p[3])}</div>`).join("");
+  const pick=k=>{document.querySelectorAll("#gLoop .nd").forEach(n=>n.classList.toggle("on",+n.dataset.k===k));document.querySelectorAll("#gLpd>div").forEach(d=>d.classList.toggle("on",+d.dataset.k===k));};
+  document.querySelectorAll("#gLoop .nd").forEach(n=>{const k=+n.dataset.k;n.addEventListener("mouseenter",()=>pick(k));n.addEventListener("click",()=>pick(k));n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(k);}});});
+  pick(2);
+}
+buildLoop();
+
+/* store ratings */
+document.querySelectorAll(".srow").forEach(s=>{const st=I("star").repeat(5);s.innerHTML=st+`<span class="fill">${st}</span>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{s.querySelector(".fill").style.width=(+s.dataset.v/5*100)+"%";}));});
+const TH=[["App bugs and login",12,"var(--own-m)","Mobile"],["Price",11,"var(--mute)","Business"],["Damage disputes",7,"var(--own-o)","Ops"],["Support",7,"var(--own-o)","Ops"],["Car condition",5,"var(--own-o)","Ops"],["Unlock",1,"var(--own-s)","SRE"]];
+$("gTh").innerHTML=TH.map((t,i)=>`<div class="r" style="--d:${i}"><span style="display:flex;align-items:center;gap:8px"><span class="odot" style="--c:${t[2]}"></span>${esc(t[0])}</span><div class="tk"><i style="--w:${(t[1]/12*100).toFixed(0)}%;--c:${t[2]}"></i></div><em>${t[1]}</em></div>`).join("");
+}
+/* ===== Team and culture ===== */
+{
+const TT=[
+ ["Growth engineering","megaphone","var(--own-d)","Marketing and fleet","Searches","Campaign readiness, referral and lifecycle events, deep links. Works day to day with marketing."],
+ ["Booking","calendar","var(--own-p)","Product","Booking conversion","Search, availability, pricing display and checkout. Runs the RICE-ranked experiments."],
+ ["Member app","phone","var(--own-m)","Mobile EM","Flows completed","iOS, Android and the shared Kotlin code: login, verification, photos, payment, crash-free sessions."],
+ ["Platform and reliability","server","var(--own-s)","SRE","Unlock success","Unlock and telematics services, AWS, Datadog, error budgets, the region outage drill."],
+ ["Fleet and ops tools","wrench","var(--own-o)","Ops and support","Frictionless trips","FMS and the Operator app: cleaning, damage, support tooling that cuts contacts and disputes."]];
+$("tTeams").innerHTML=TT.map((t,i)=>`<div class="tteam" style="--c:${t[2]};--d:${i}"><span class="ico">${I(t[1])}</span><b>${esc(t[0])}</b><span class="own" style="--c:${t[2]}">${I("compass")}${esc(t[4])}</span><p>${esc(t[5])}</p><div class="mix">${I("users")}PM, EM and 5–7 engineers · partners with ${esc(t[3])}</div></div>`).join("");
+
+/* ladder: rows bottom-up rendered top-down (highest first) */
+const LV={
+ e1:["Engineer","IC1","var(--blue)","Tasks inside a feature","Ships well-tested changes with guidance; learns the codebase and on-call by shadowing.","Pairs on the offline unlock credential with a senior engineer."],
+ e2:["Senior Engineer","IC2","var(--blue)","A feature, end to end","Designs and ships a feature, is primary on call, mentors one or two engineers.","Owns the offline unlock credential from design to rollout."],
+ e3:["Staff Engineer","IC3","var(--blue)","A technical area across teams","Sets direction for an area, reviews designs across teams, raises the bar for everyone.","Sets the standards for the shared Kotlin code both apps use."],
+ e4:["Principal Engineer","IC4","var(--blue)","The architecture, over years","Shapes multi-year technical strategy with the Director and CPTO.","Leads the move to warm standby in a second AWS region."],
+ m1:["Engineering Manager","M1","var(--own-d)","One team of 5–8","Hiring, one-to-ones, delivery and the team's health. Still close to the code.","Runs the Member app team and its release train."],
+ m2:["Senior Engineering Manager","M2","var(--own-d)","Two or three teams, or EMs","Plans across teams, grows managers, owns a group of North Star drivers.","Leads Booking and Member app together, coaching their EMs."],
+ m3:["Director of Engineering","M3","var(--own-d)","The engineering org","Strategy, budget, the ladder itself and hiring plans, in partnership with the People team.","This role."]};
+const ROWS=[["e4","m3"],["e3","m2"],["e2","m1"],["e1",null]];
+const off=["0px","10px","20px","30px"];
+let h=`<div class="hd2" style="--c:var(--blue)">${I("cpu")}Individual contributor</div><div class="hd2" style="--c:var(--own-d)">${I("users")}Manager</div>`;
+ROWS.forEach((r,ri)=>{r.forEach(id=>{if(!id){h+=`<span class="rung blank" aria-hidden="true"></span>`;return;}const l=LV[id];h+=`<button type="button" class="rung" data-id="${id}" data-row="${ri}" style="--c:${l[2]};--o:${off[ri]}" aria-pressed="false"><span class="lv">${l[1]}</span>${esc(l[0])}</button>`;});});
+h+=`<div class="eq">${I("scale")}Levels on the same row carry the same pay band and weight. Moving across is a sideways step, not a demotion.</div>`;
+$("tLad").innerHTML=h;
+$("tLd").innerHTML=Object.entries(LV).map(([id,l])=>`<div data-id="${id}"><div class="box"><h3>${esc(l[0])}<span class="own" style="--c:${l[2]}">${l[1]}</span></h3><dl><dt>Scope</dt><dd>${esc(l[3])}</dd><dt>Expected</dt><dd>${esc(l[4])}</dd></dl><div class="ex"><b>Example at GetGo:</b> ${esc(l[5])}</div></div></div>`).join("");
+const pickLv=id=>{const row=document.querySelector(`.rung[data-id="${id}"]`).dataset.row;document.querySelectorAll("#tLad .rung[data-id]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.id===id);b.classList.toggle("pair",b.dataset.id!==id&&b.dataset.row===row);});document.querySelectorAll("#tLd>div").forEach(d=>d.classList.toggle("on",d.dataset.id===id));};
+$("tLad").addEventListener("click",e=>{const b=e.target.closest(".rung[data-id]");if(b)pickLv(b.dataset.id);});
+pickLv("e3");
+
+/* 30/60/90 */
+const P90=[
+ ["Days 1–30","Learn and ship",33,"var(--blue)",[["Buddy assigned; laptop to first pull request on day one","user"],["A small change in production in week one, Monday to Thursday","rocket"],["A day with the ops team: cars, basement car parks, unlocks","car"],["Read the last three postmortems","book"]]],
+ ["Days 31–60","Own something small",66,"var(--amber)",[["Own a small feature behind a flag","flag"],["Shadow on-call, working hours first","headset"],["Ride one release train end to end","branch"],["Monthly one-to-one with me, not only their EM","msg"]]],
+ ["Days 61–90","Own it end to end",100,"var(--ok)",[["Join the on-call rota","shield"],["Ship a feature end to end and present the result","target"],["Write a fresh-eyes note: three things to improve","bulb"],["Agree their next level's goals with their EM","sprout"]]]];
+$("t90").innerHTML=P90.map((p,i)=>`<div class="ph" style="--c:${p[3]}"><div class="top"><b>${esc(p[0])}</b><span class="pill">${esc(p[1])}</span></div><div class="prog"><i style="--w:${p[2]}%;--d:${i}"></i></div><ul>${p[4].map(x=>`<li>${I(x[1])}<span>${esc(x[0])}</span></li>`).join("")}</ul></div>`).join("");
+$("t90m").innerHTML=[["clock","Time to first production change"],["smile","90-day pulse check"],["users","New-hire retention at 12 months"]].map(x=>`<span class="pill">${I(x[0])}Measured by: ${esc(x[1])}</span>`).join("");
+
+/* health */
+const HL=[
+ ["sprout","Regretted attrition","under 5% a year","var(--ok)","People we wanted to keep, leaving. My teams today are under 5%."],
+ ["moon","Out-of-hours pages per on-call week","2 or fewer","var(--blue)","Pages at night or at weekends. Each one gets a fix ticket."],
+ ["calendar","Weekend deploys","zero","var(--red)","Nothing ships on a Saturday or Sunday."],
+ ["clock","Pull request waiting for review","under 1 working day","var(--amber)","Slow reviews are the quietest drain on morale."],
+ ["smile","Pulse survey","rising each quarter","var(--own-d)","Short, anonymous, read with the People team."],
+ ["user-plus","Senior roles filled internally","about half","var(--violet)","Growing people beats hiring around them."]];
+$("tHl").innerHTML=HL.map(x=>`<div class="r" style="--c:${x[3]}"><span class="ico" style="color:var(--c)">${I(x[0])}</span><b>${esc(x[1])}</b><span class="pill">Target: ${esc(x[2])}</span><span class="w">${esc(x[4])}</span></div>`).join("");
+const WK=[["Mon","rocket","Release","var(--ok)"],["Tue","rocket","Release","var(--ok)"],["Wed","rocket","Release","var(--ok)"],["Thu","rocket","Release","var(--ok)"],["Fri","wrench","Fixes only","var(--amber)"],["Sat","moon","Off · on-call only","var(--mute)",1],["Sun","moon","Off · on-call only","var(--mute)",1]];
+$("tWeek").innerHTML=WK.map(d=>`<div class="d${d[4]?" off":""}" style="--c:${d[3]}"><b>${d[0]}</b>${I(d[1])}<span>${esc(d[2])}</span></div>`).join("");
+
+/* values */
+const VL=[
+ ["Driven by Purpose","compass","var(--red)","Every team can name the North Star driver it moves.","Monthly driver review: each team shows its number and what moved it."],
+ ["Stay Curious and Humble","search","var(--blue)","Blameless postmortems. Leaders share what they got wrong first.","Postmortem read-outs open to everyone, including product and ops."],
+ ["Collaborate with Empathy","life","var(--own-d)","Engineers see the problems ops and support live with.","A day with ops or support each quarter; weekends kept free."],
+ ["Make It Better","wrench","var(--amber)","Fix the paper cuts before they become outages.","A fixed share of every sprint for tech debt and tooling, agreed with product."],
+ ["Get It Going!","rocket","var(--ok)","Ship small and often, behind flags, so nothing is a big bang.","Releases Monday to Thursday; rollouts widen only when guardrails hold."]];
+$("tVals").innerHTML=VL.map((v,i)=>`<button type="button" class="tval" style="--c:${v[2]};--d:${i}" aria-pressed="false" aria-label="${esc(v[0])}"><span class="in"><span class="fc"><span class="ico">${I(v[1])}</span><b>${esc(v[0])}</b><span class="s">${esc(v[3])}</span><span class="hint">${I("replay")}See the ritual</span></span><span class="fc bk"><span class="lab">Habit</span><p>${esc(v[3])}</p><span class="lab" style="margin-top:6px">Ritual</span><p>${esc(v[4])}</p></span></span></button>`).join("");
+$("tVals").addEventListener("click",e=>{const b=e.target.closest(".tval");if(b)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");});
+}
 show(location.hash.slice(1)||"northstar");
 if(location.hash){let moved=false;["wheel","touchstart","keydown"].forEach(t=>addEventListener(t,()=>{moved=true},{once:true,passive:true}));const top0=()=>{if(!moved)scrollTo(0,0)};requestAnimationFrame(top0);addEventListener("load",()=>setTimeout(top0,0),{once:true});}
 }
