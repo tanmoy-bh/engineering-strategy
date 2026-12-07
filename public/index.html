@@ -1804,9 +1804,9 @@ pickLv("e3");
 
 /* 30/60/90 */
 const P90=[
- ["Days 1–30","Learn and ship",33,"var(--blue)",[["Buddy assigned; laptop to first pull request on day one","user"],["A small change in production in week one, Monday to Thursday","rocket"],["A day with the ops team: cars, basement car parks, unlocks","car"],["Read the last three postmortems","book"]]],
+ ["Days 1–30","Learn and ship",33,"var(--blue)",[["Buddy assigned on day one; first pull request by day three","user"],["A small change in production in week two, Monday to Thursday","rocket"],["A day with the ops team: cars, basement car parks, unlocks","car"],["Read the last three postmortems","book"]]],
  ["Days 31–60","Own something small",66,"var(--amber)",[["Own a small feature behind a flag","flag"],["Shadow on-call, working hours first","headset"],["Ride one release train end to end","branch"],["Monthly one-to-one with me, not only their EM","msg"]]],
- ["Days 61–90","Own it end to end",100,"var(--ok)",[["Join the on-call rota","shield"],["Ship a feature end to end and present the result","target"],["Write a fresh-eyes note: three things to improve","bulb"],["Agree their next level's goals with their EM","sprout"]]]];
+ ["Days 61–90","Own it end to end",100,"var(--ok)",[["Ship a feature end to end and present the result","target"],["Write a fresh-eyes note: three things to improve","bulb"],["Agree their next level's goals with their EM","sprout"]]]];
 $("t90").innerHTML=P90.map((p,i)=>`<div class="ph" style="--c:${p[3]}"><div class="top"><b>${esc(p[0])}</b><span class="pill">${esc(p[1])}</span></div><div class="prog"><i style="--w:${p[2]}%;--d:${i}"></i></div><ul>${p[4].map(x=>`<li>${I(x[1])}<span>${esc(x[0])}</span></li>`).join("")}</ul></div>`).join("");
 $("t90m").innerHTML=[["clock","Time to first production change"],["smile","90-day pulse check"],["users","New-hire retention at 12 months"]].map(x=>`<span class="pill">${I(x[0])}Measured by: ${esc(x[1])}</span>`).join("");
 
