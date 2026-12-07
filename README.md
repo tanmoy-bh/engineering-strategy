@@ -17,7 +17,7 @@ Live at **https://projects.tanmoybh.com/engineering-strategy/** (passphrase prot
 | Delivery | Release playbook | A Monday-to-Friday release week for iOS, Android, shared KMP code and backend; store rollout curves; feature rings with promote and kill rules |
 | Operations | Region outage drill | Service tiers with RTO and RPO, and a simulated primary AWS region outage failing over to a standby region |
 | Operations | AI copilot | An incident draft scored by an LLM judge and approved by a person |
-| People | Team and culture | My track record (real), teams mapped to North Star drivers, a two-track career ladder, a new engineer's first 90 days, team health targets with weekends kept free, and GetGo's values as engineering habits |
+| People | Team and culture | My track record (real), teams mapped to North Star drivers, a two-track career ladder, a new engineer's first 90 days, team health targets with weekends kept free, and the company's values as engineering habits |
 
 ## What is real and what is sample
 
